@@ -1,0 +1,2402 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="haven">
+  <meta name="google-adsense-account" content="ca-pub-4043350704003158">
+  <!-- GitHub Pages live deploy: uncomment the AdSense script below before pushing to englissi.github.io -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4043350704003158" crossorigin="anonymous"></script> -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&family=Hanken+Grotesk:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Haven palette */
+      --background: #f5f6f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #e3ebe2;
+      --surface-container-high: #dbe2dd;
+
+      --on-surface: #23272a;
+      --on-surface-variant: #5c6468;
+
+      --outline: #c9d0cc;
+      --outline-variant: #dde2df;
+
+      --primary: #3c5a6e;
+      --on-primary: #ffffff;
+      --primary-container: #e2e9ee;
+      --on-primary-container: #2a4152;
+      --secondary: #4f6b53;
+      --tertiary: #5f7c63;
+      --error: #a63d32;
+      --on-error: #ffffff;
+
+      --data-1: #3c5a6e;
+      --data-2: #5f7c63;
+      --data-3: #a8694a;
+      --data-4: #8a7a68;
+      --data-context: #c3cac6;
+
+      --font-headline: 'Noto Sans KR', 'Outfit', sans-serif;
+      --font-body: 'Noto Sans KR', 'Hanken Grotesk', sans-serif;
+      --font-label: 'Noto Sans KR', 'Outfit', sans-serif;
+
+      --rounded: 0.375rem;
+      --rounded-lg: 0.5rem;
+      --rounded-full: 9999px;
+
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-control: 1px solid var(--outline);
+      --elevation: none;
+
+      /* Shared foundation tokens */
+      --positive: #3a6346;
+      --warning: #8f5c28;
+      --focus: var(--primary);
+
+      /* Narrative type scale */
+      --display-size: clamp(2.15rem, 1.45rem + 2.4vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.08rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    a {
+      color: var(--primary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+      transition: text-decoration-thickness var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    a:hover {
+      text-decoration-thickness: 2px;
+      color: var(--on-primary-container);
+    }
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .site-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg) var(--space-3xl);
+    }
+
+    /* Top utility & navigation bar */
+    .topbar {
+      border-bottom: var(--hairline);
+      background-color: var(--surface-container-low);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-group {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .brand-mark {
+      font-family: var(--font-headline);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      text-decoration: none;
+      letter-spacing: 0;
+    }
+    .brand-tag {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+    }
+    .topbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-xs) 0;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      background-color: var(--background);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 36px;
+      border-radius: calc(var(--rounded) - 2px);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .lang-btn:hover {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .lang-btn[aria-pressed="true"] {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Typography helpers */
+    .headline {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      line-height: 1.18;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .headline strong { font-weight: 600; }
+    .display-title {
+      font-size: var(--display-size);
+      max-width: 24ch;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+    }
+    .label-text {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .caption-sage {
+      font-weight: 500;
+      color: var(--secondary);
+      font-size: var(--label-size);
+      margin-top: var(--space-xs);
+    }
+    .prose-measure {
+      max-width: 66ch;
+    }
+
+    /* Panels & Grids */
+    .panel {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--elevation);
+      padding: var(--space-lg);
+    }
+    .panel-sage {
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .section {
+      padding-top: var(--space-2xl);
+    }
+    .section + .section {
+      border-top: var(--hairline);
+      margin-top: var(--space-2xl);
+    }
+
+    /* Hero asymmetric layout */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      padding-top: var(--space-2xl);
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      margin: var(--space-md) 0 var(--space-lg);
+      max-width: 58ch;
+      line-height: 1.6;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: var(--hairline-control);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--on-primary-container);
+      color: var(--on-primary);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: var(--label-size);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: 1.75rem;
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      margin-top: var(--space-xs);
+    }
+
+    /* Progress bar inside study tracker */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin-top: var(--space-sm);
+    }
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* AdSense compliant subtle container */
+    .ad-slot-panel {
+      margin: var(--space-xl) 0;
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      text-align: center;
+    }
+    .ad-label {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* E-E-A-T Teaching Pillar Cards */
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .tag-pill {
+      display: inline-block;
+      background-color: var(--surface-container);
+      color: var(--secondary);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-full);
+      margin-bottom: var(--space-sm);
+    }
+
+    /* Interactive Phonetics Lab */
+    .phonetics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .sound-triad {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .sound-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-sm);
+      min-height: 76px;
+      background-color: var(--background);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .sound-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+    .sound-btn.active {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .sound-jamo {
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+    .sound-type {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    /* Curriculum Explorer Filters */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+      margin-top: var(--space-lg);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .text-input, .select-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+    .module-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+    .module-tab {
+      min-height: 40px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .module-tab:hover {
+      background-color: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .module-tab[aria-pressed="true"] {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Lesson Modules & Sentence Cards */
+    .module-header-card {
+      margin-top: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+    }
+    .sentence-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .sentence-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .sentence-card.mastered {
+      border-color: var(--secondary);
+      background-color: var(--primary-container);
+    }
+    .sentence-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .sentence-id {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      font-variant-numeric: tabular-nums;
+    }
+    .sentence-ko {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.45;
+      margin: var(--space-xs) 0 0;
+    }
+    .sentence-sound {
+      font-size: 0.85rem;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+    .sentence-trans {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .sentence-tip {
+      font-size: 0.85rem;
+      color: var(--on-surface);
+      background-color: var(--background);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+    }
+    .sentence-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+      border-top: var(--hairline);
+    }
+
+    /* Grammar Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-lg);
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    th, td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      background-color: var(--background);
+    }
+    tbody tr:hover {
+      background-color: var(--surface-container-high);
+    }
+    tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Interactive Error-Correction Quiz */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      padding: var(--space-md);
+      min-height: 48px;
+      background-color: var(--background);
+      border: var(--hairline-control);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-option:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .quiz-option.correct {
+      background-color: var(--surface-container);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .quiz-option.wrong {
+      background-color: var(--surface-container-low);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Complete Archive Directory (all 20 pages) */
+    .archive-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .archive-card {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .archive-card h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .archive-card p {
+      margin: 0;
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+    }
+    details.faq-item {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.faq-item summary {
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+    details.faq-item p {
+      margin: var(--space-sm) 0 0;
+      color: var(--on-surface-variant);
+      max-width: 68ch;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--hairline);
+      margin-top: var(--space-3xl);
+      padding-top: var(--space-xl);
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+    }
+    .footer-list {
+      list-style: none;
+      margin: var(--space-sm) 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .footer-list a {
+      font-size: 0.9rem;
+    }
+
+    .inline-status {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      min-height: 1.25rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .module-header-card,
+      .quiz-grid,
+      .site-footer {
+        grid-template-columns: 1fr;
+      }
+      .filter-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .site-shell { padding: 0 var(--space-md) var(--space-2xl); }
+      .topbar-inner { padding: var(--space-md); }
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a href="index.html" class="brand-mark">SeoulKomo</a>
+        <span class="brand-tag" data-i18n="brandTag">외국인을 위한 실전 한국어 스튜디오</span>
+      </div>
+      <div class="topbar-controls">
+        <nav aria-label="주요 학습 탐색">
+          <ul class="nav-links">
+            <li><a href="#methodology" data-i18n="navMethod">교육 철학</a></li>
+            <li><a href="#phonetics" data-i18n="navPhonetics">발음 실험실</a></li>
+            <li><a href="#curriculum" data-i18n="navCurriculum">114개 실전 예문</a></li>
+            <li><a href="#error-clinic" data-i18n="navClinic">오류 교정 퀴즈</a></li>
+            <li><a href="#archive" data-i18n="navArchive">전체 자료실</a></li>
+          </ul>
+        </nav>
+        <div class="lang-switcher" role="group" aria-label="언어 선택">
+          <button type="button" class="lang-btn" id="btn-lang-ko" onclick="setUiLang('ko')" aria-pressed="true">한국어</button>
+          <button type="button" class="lang-btn" id="btn-lang-en" onclick="setUiLang('en')" aria-pressed="false">English</button>
+          <button type="button" class="lang-btn" id="btn-lang-es" onclick="setUiLang('es')" aria-pressed="false">Español</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-shell">
+    <!-- Hero & Personal Study Tracker -->
+    <section class="hero-grid" aria-labelledby="hero-heading">
+      <div>
+        <span class="tag-pill" data-i18n="heroBadge">E-E-A-T 현장 강의 노하우 기반 커리큘럼</span>
+        <h1 id="hero-heading" class="headline display-title" data-i18n-html="heroTitle">로마자 표기를 버리고, <strong>살아 있는 한국어 문장</strong>으로 사고하기</h1>
+        <p class="hero-lede" data-i18n="heroLede">
+          수년간 다국적 학습자들과 교실에서 직접 부딪히며 축적한 오답 패턴과 교정 노하우를 담았습니다. 한국인의 일상 호흡에 맞춘 초급·중급 회화 어휘와 문법, 그리고 114개의 순수 창작 실전 예문으로 자연스러운 한국어 감각을 기르세요.
+        </p>
+        <div class="hero-actions">
+          <a href="#curriculum" class="btn btn-primary" data-i18n="heroCtaPrimary">114개 예문 탐색하기</a>
+          <a href="typing.html" class="btn btn-secondary" data-i18n="heroCtaTyping">한글 타자·K-Pop 훈련</a>
+          <a href="korean_300_worksheet.html" class="btn btn-secondary" data-i18n="heroCtaWorksheet">300문장 워크시트</a>
+        </div>
+      </div>
+
+      <aside class="panel" aria-labelledby="tracker-heading">
+        <span class="label-text" data-i18n="trackerLabel">내 학습 현황</span>
+        <h2 id="tracker-heading" class="headline" style="font-size: 1.25rem; margin-top: var(--space-xs);" data-i18n="trackerTitle">오늘의 한국어 마스터리</h2>
+        <p class="caption-sage" id="tracker-status-msg" data-i18n="trackerEmpty">예문 카드에서 '익힘 완료'를 누르면 학습 진도가 저장됩니다.</p>
+
+        <div class="kpi-grid" style="margin-top: var(--space-md);">
+          <div class="kpi-tile">
+            <span class="label-text" data-i18n="kpiMasteredLabel">익힌 실전 문장</span>
+            <div class="kpi-value"><span id="kpi-mastered">0</span> / <span id="kpi-total">114</span></div>
+          </div>
+          <div class="kpi-tile">
+            <span class="label-text" data-i18n="kpiQuizLabel">오류 교정 퀴즈</span>
+            <div class="kpi-value"><span id="kpi-quiz-score">0</span> / <span id="kpi-quiz-total">12</span></div>
+          </div>
+        </div>
+
+        <div style="margin-top: var(--space-md);">
+          <div style="display: flex; justify-content: space-between; font-size: var(--label-size); color: var(--on-surface-variant);">
+            <span data-i18n="progressLabel">전체 커리큘럼 달성률</span>
+            <span id="progress-pct">0%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-bar-wrap">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+        </div>
+
+        <div style="margin-top: var(--space-md); display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+          <button type="button" class="btn btn-secondary btn-sm" onclick="exportProgressCsv()" data-i18n="btnExport">학습 기록 CSV 내보내기</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-progress" onclick="resetProgress(this)" data-i18n="btnReset">진도 초기화</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- AdSense Display Unit 1: Clean, non-intrusive below hero -->
+    <div class="ad-slot-panel" aria-label="스폰서 안내">
+      <span class="ad-label" data-i18n="adLabel">Advertisement · 학습 플랫폼 운영 지원</span>
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4043350704003158"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- Section 1: E-E-A-T Classroom Storytelling & Methodology -->
+    <section id="methodology" class="section" aria-labelledby="method-heading">
+      <span class="label-text" data-i18n="methodKicker">강의실 경험에서 나온 세 가지 원칙</span>
+      <h2 id="method-heading" class="headline section-title" data-i18n-html="methodTitle">외국인 학습자가 가장 자주 멈추는 지점과 <strong>교실 안 해법</strong></h2>
+      <p class="prose-measure" style="color: var(--on-surface-variant); margin-top: var(--space-sm);" data-i18n="methodIntro">
+        시중 교재의 기계적인 번역 문장만 외운 학생들은 서울의 카페나 회사에서 막상 한마디도 꺼내지 못할 때가 많습니다. SeoulKomo는 영어권·스페인어권 학습자를 직접 지도하며 발견한 모국어 간섭 현상을 정면으로 다룹니다.
+      </p>
+
+      <div class="pillar-grid">
+        <article class="panel">
+          <span class="tag-pill" data-i18n="pillar1Tag">원칙 01 · 탈로마자 음운 훈련</span>
+          <h3 class="headline" style="font-size: 1.2rem;" data-i18n="pillar1Title">알파벳 근사 표기를 초기에 끊어야 하는 이유</h3>
+          <p style="color: var(--on-surface-variant); margin-bottom: 0;" data-i18n="pillar1Body">
+            'ㄱ, ㅋ, ㄲ'을 g/k/kk로 적는 순간 한국어 청취와 발음이 영구히 왜곡됩니다. 입술의 긴장도와 거센 숨의 세기를 한글 자모 자체와 연결하고, 한글 두벌식 타자 연습으로 손끝이 먼저 글자 블록을 기억하게 합니다.
+          </p>
+        </article>
+
+        <article class="panel">
+          <span class="tag-pill" data-i18n="pillar2Tag">원칙 02 · 조사와 어미의 맥락화</span>
+          <h3 class="headline" style="font-size: 1.2rem;" data-i18n="pillar2Title">‘은/는’과 ‘이/가’를 문법 용어 대신 상황으로 익히기</h3>
+          <p style="color: var(--on-surface-variant); margin-bottom: 0;" data-i18n="pillar2Body">
+            주격·보조사라는 문법 용어보다 '화제를 바꾸거나 대조할 때는 은/는, 눈앞의 새로운 사실을 처음 짚을 때는 이/가'라는 직관을 실제 대화 속에서 체화하면 어색한 번역투 문장이 절반 이하로 줄어듭니다.
+          </p>
+        </article>
+
+        <article class="panel">
+          <span class="tag-pill" data-i18n="pillar3Tag">원칙 03 · 받침 규칙과 불규칙 활용</span>
+          <h3 class="headline" style="font-size: 1.2rem;" data-i18n="pillar3Title">외우지 말고 소리의 편리함으로 이해하기</h3>
+          <p style="color: var(--on-surface-variant); margin-bottom: 0;" data-i18n="pillar3Body">
+            '듣다 → 들으세요', '돕다 → 도우세요' 같은 불규칙 활용은 예외가 아니라 한국어 화자가 발음을 부드럽게 이어 가기 위해 만든 규칙입니다. 음성 합성 듣기와 짝지은 반복 발화로 자연스럽게 굳혀 줍니다.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Hangul Phonetics & TTS Lab -->
+    <section id="phonetics" class="section" aria-labelledby="phonetics-heading">
+      <span class="label-text" data-i18n="phoneticsKicker">실시간 발음 대조 실험실</span>
+      <h2 id="phonetics-heading" class="headline section-title" data-i18n-html="phoneticsTitle">예사소리·거센소리·된소리 <strong>삼중 대립 청취 훈련</strong></h2>
+      <p class="prose-measure" style="color: var(--on-surface-variant); margin-top: var(--space-sm);" data-i18n="phoneticsIntro">
+        영어와 스페인어에는 없는 한국어 자음의 삼중 대립(예사소리·거센소리·된소리)을 직접 눌러 듣고 입 모양 차이를 확인해 보세요. 브라우저 음성 합성(ko-KR)을 통해 즉시 발음을 들을 수 있습니다.
+      </p>
+
+      <div class="phonetics-grid">
+        <div class="panel">
+          <span class="label-text" data-i18n="triad1Label">연구개음 · 혀뿌리와 여린입천장</span>
+          <div class="sound-triad">
+            <button type="button" class="sound-btn" onclick="playPhoneme('가', '예사소리 ㄱ: 힘을 빼고 부드럽게 공기를 흘려보냅니다. (예: 가다, 가을)', this)">
+              <span class="sound-jamo">가</span>
+              <span class="sound-type" data-i18n="typePlain">예사소리</span>
+            </button>
+            <button type="button" class="sound-btn" onclick="playPhoneme('카', '거센소리 ㅋ: 손바닥에 바람이 닿을 만큼 강한 숨을 터뜨립니다. (예: 커피, 카메라)', this)">
+              <span class="sound-jamo">카</span>
+              <span class="sound-type" data-i18n="typeAspirated">거센소리</span>
+            </button>
+            <button type="button" class="sound-btn" onclick="playPhoneme('까', '된소리 ㄲ: 숨을 참았다가 성대를 조여 단단하게 끊어 냅니다. (예: 까페가 아니라 카페, 꼬리)', this)">
+              <span class="sound-jamo">까</span>
+              <span class="sound-type" data-i18n="typeTensed">된소리</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <span class="label-text" data-i18n="triad2Label">치조음 · 혀끝과 윗잇몸</span>
+          <div class="sound-triad">
+            <button type="button" class="sound-btn" onclick="playPhoneme('다', '예사소리 ㄷ: 혀끝을 윗니 뒤에 가볍게 댔다 뗍니다. (예: 달력, 도시)', this)">
+              <span class="sound-jamo">다</span>
+              <span class="sound-type" data-i18n="typePlain">예사소리</span>
+            </button>
+            <button type="button" class="sound-btn" onclick="playPhoneme('타', '거센소리 ㅌ: 혀끝에서 거친 공기를 밀어냅니다. (예: 타다, 토요일)', this)">
+              <span class="sound-jamo">타</span>
+              <span class="sound-type" data-i18n="typeAspirated">거센소리</span>
+            </button>
+            <button type="button" class="sound-btn" onclick="playPhoneme('따', '된소리 ㄸ: 공기 없이 목에 힘을 주어 높고 팽팽하게 발음합니다. (예: 따뜻하다, 따로)', this)">
+              <span class="sound-jamo">따</span>
+              <span class="sound-type" data-i18n="typeTensed">된소리</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <span class="label-text" data-i18n="triad3Label">양순음 · 두 입술</span>
+          <div class="sound-triad">
+            <button type="button" class="sound-btn" onclick="playPhoneme('바', '예사소리 ㅂ: 두 입술을 편하게 닫았다가 엽니다. (예: 바다, 바람)', this)">
+              <span class="sound-jamo">바</span>
+              <span class="sound-type" data-i18n="typePlain">예사소리</span>
+            </button>
+            <button type="button" class="sound-btn" onclick="playPhoneme('파', '거센소리 ㅍ: 입술 사이로 강한 숨을 내뿜습니다. (예: 파란색, 포도)', this)">
+              <span class="sound-jamo">파</span>
+              <span class="sound-type" data-i18n="typeAspirated">거센소리</span>
+            </button>
+            <button type="button" class="sound-btn" onclick="playPhoneme('빠', '된소리 ㅃ: 입술을 꽉 다물었다가 바람 없이 튕겨 냅니다. (예: 빠르다, 빵)', this)">
+              <span class="sound-jamo">빠</span>
+              <span class="sound-type" data-i18n="typeTensed">된소리</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <span class="label-text" data-i18n="triad4Label">경구개음 · 입천장 마찰 파찰</span>
+          <div class="sound-triad">
+            <button type="button" class="sound-btn" onclick="playPhoneme('자', '예사소리 ㅈ: 혀 중앙을 입천장에 가볍게 대고 냅니다. (예: 자전거, 지도)', this)">
+              <span class="sound-jamo">자</span>
+              <span class="sound-type" data-i18n="typePlain">예사소리</span>
+            </button>
+            <button type="button" class="sound-btn" onclick="playPhoneme('차', '거센소리 ㅊ: 치찰음과 함께 거센 숨을 동반합니다. (예: 차가운 물, 친구)', this)">
+              <span class="sound-jamo">차</span>
+              <span class="sound-type" data-i18n="typeAspirated">거센소리</span>
+            </button>
+            <button type="button" class="sound-btn" onclick="playPhoneme('짜', '된소리 ㅉ: 공기를 거의 내지 않고 혀를 눌렀다 뗍니다. (예: 짜다, 짧다)', this)">
+              <span class="sound-jamo">짜</span>
+              <span class="sound-type" data-i18n="typeTensed">된소리</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-sage" style="margin-top: var(--space-md);" id="phonetics-feedback" aria-live="polite">
+        <span class="label-text" data-i18n="phoneticCoachLabel">교실 발음 코칭 노트</span>
+        <p style="margin: var(--space-xs) 0 0; font-weight: 500;" id="phonetics-note-text" data-i18n="phoneticDefaultNote">
+          위 자모 버튼을 선택하면 한국어 음성 발음과 조음 위치 가이드가 여기에 표시됩니다.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive 114-Sentence Curriculum Explorer -->
+    <section id="curriculum" class="section" aria-labelledby="curriculum-heading">
+      <span class="label-text" data-i18n="currKicker">초급 1부터 중급 연결어미까지</span>
+      <h2 id="curriculum-heading" class="headline section-title" data-i18n-html="currTitle">교실 오류 교정 팁이 담긴 <strong>114개 순수 창작 실전 예문</strong></h2>
+      <p class="prose-measure" style="color: var(--on-surface-variant); margin-top: var(--space-sm);" data-i18n="currIntro">
+        6개 핵심 단원으로 구성된 회화·문법 문장 데이터베이스입니다. 단원을 선택하거나 키워드로 검색해 소리 내어 듣고, 익힌 문장을 직접 체크하며 학습 기록을 관리해 보세요.
+      </p>
+
+      <div class="filter-bar">
+        <div class="field-group">
+          <label for="search-sentences" class="field-label" data-i18n="searchLabel">문장·문법·번역 검색</label>
+          <input type="search" id="search-sentences" class="text-input" oninput="filterSentences()" placeholder="예: 이에요, 지하철, 때문에, coffee, gracias">
+        </div>
+        <div class="field-group">
+          <label for="level-filter" class="field-label" data-i18n="levelLabel">난이도 필터</label>
+          <select id="level-filter" class="select-input" onchange="filterSentences()">
+            <option value="all" data-i18n="levelAll">전체 단계 (초급~중급)</option>
+            <option value="A1" data-i18n="levelA1">초급 입문 (A1)</option>
+            <option value="A2" data-i18n="levelA2">초급 회화 (A2)</option>
+            <option value="B1" data-i18n="levelB1">중급 도약 (B1)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <span class="field-label" data-i18n="filterViewLabel">보기 필터</span>
+          <button type="button" class="btn btn-secondary" id="btn-only-unmastered" onclick="toggleUnmasteredOnly()" aria-pressed="false" data-i18n="btnUnmastered">미학습 문장만 보기</button>
+        </div>
+      </div>
+
+      <div class="module-tabs" role="group" aria-label="커리큘럼 단원 선택">
+        <button type="button" class="module-tab" data-mod="all" onclick="selectModule('all')" aria-pressed="true" data-i18n="modAll">전체 6단원 (114)</button>
+        <button type="button" class="module-tab" data-mod="m1" onclick="selectModule('m1')" aria-pressed="false" data-i18n="mod1">1. 첫인사와 정체성 (19)</button>
+        <button type="button" class="module-tab" data-mod="m2" onclick="selectModule('m2')" aria-pressed="false" data-i18n="mod2">2. 동네 생활과 위치·숫자 (19)</button>
+        <button type="button" class="module-tab" data-mod="m3" onclick="selectModule('m3')" aria-pressed="false" data-i18n="mod3">3. 식습관·카페·일상 동작 (19)</button>
+        <button type="button" class="module-tab" data-mod="m4" onclick="selectModule('m4')" aria-pressed="false" data-i18n="mod4">4. 과거 경험과 주말 계획 (19)</button>
+        <button type="button" class="module-tab" data-mod="m5" onclick="selectModule('m5')" aria-pressed="false" data-i18n="mod5">5. 정중한 부탁과 불규칙 활용 (19)</button>
+        <button type="button" class="module-tab" data-mod="m6" onclick="selectModule('m6')" aria-pressed="false" data-i18n="mod6">6. 이유·대조·가능성의 중급 연결 (19)</button>
+      </div>
+
+      <div class="module-header-card panel" id="module-story-box">
+        <div>
+          <span class="tag-pill" id="module-badge">전체 통합 과정</span>
+          <h3 class="headline" style="font-size: 1.3rem;" id="module-story-title">초급부터 중급까지, 한국어 문장의 뼈대를 세우는 114개의 장면</h3>
+          <p style="color: var(--on-surface-variant); margin-bottom: 0;" id="module-story-desc">
+            각 문장은 서울 생활과 실제 대화를 바탕으로 새롭게 창작되었습니다. 문장 아래 파란색 세로선으로 표시된 '교실 오류 교정 팁'은 외국어 화자가 가장 많이 범하는 실수를 바로잡아 줍니다.
+          </p>
+        </div>
+        <div style="border-left: var(--hairline); padding-left: var(--space-lg);">
+          <span class="label-text" data-i18n="grammarFocusLabel">핵심 문법 포인트</span>
+          <p style="font-weight: 600; margin: var(--space-xs) 0;" id="module-grammar-summary">N이에요/예요 · 은/는 vs 이/가 · -아/어요 · -았/었어요 · -(으)ㄹ 거예요 · -(으)세요 · -아/어서 · -지만 · -(으)ㄹ 수 있다</p>
+          <p class="inline-status" id="results-count-text" aria-live="polite">현재 114개 문장 표시 중</p>
+        </div>
+      </div>
+
+      <div class="sentence-list" id="sentence-grid"></div>
+    </section>
+
+    <!-- Section 4: Structured Grammar Reference Table -->
+    <section class="section" aria-labelledby="table-heading">
+      <span class="label-text" data-i18n="tableKicker">한눈에 보는 문법 대조표</span>
+      <h2 id="table-heading" class="headline section-title" data-i18n-html="tableTitle">받침 유무와 어간 끝소리에 따른 <strong>핵심 문법 결합 규칙</strong></h2>
+      <p class="prose-measure" style="color: var(--on-surface-variant); margin-top: var(--space-sm);" data-i18n="tableIntro">
+        한국어 초급·중급 학습자가 문장을 만들 때 가장 먼저 확인해야 할 기준은 '앞 음절에 받침이 있는가'입니다. 아래 표로 규칙과 대표 오류를 즉시 점검하세요.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="thPattern">문법 항목</th>
+              <th data-i18n="thWithBatchim">받침 있음 (자음 끝)</th>
+              <th data-i18n="thNoBatchim">받침 없음 (모음 끝)</th>
+              <th data-i18n="thClassroomError">교실 단골 오류 및 교정</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>명사 서술 (N이에요/예요)</strong></td>
+              <td>학생 → 학생<strong>이에요</strong></td>
+              <td>디자이너 → 디자이너<strong>예요</strong></td>
+              <td data-i18n="errRow1">‘의사이에요’처럼 모음 뒤에 ‘이에요’를 붙이는 실수 잦음 → 받침이 없으면 반드시 ‘예요’로 축약합니다.</td>
+            </tr>
+            <tr>
+              <td><strong>화제·주어 (은/는 vs 이/가)</strong></td>
+              <td>선생님<strong>은</strong> / 가방<strong>이</strong></td>
+              <td>저<strong>는</strong> / 날씨<strong>가</strong></td>
+              <td data-i18n="errRow2">부정문(‘아니에요’, ‘없어요’) 앞에서는 원칙적으로 ‘이/가’를 씁니다. (예: 저는 한국 사람<strong>이</strong> 아니에요.)</td>
+            </tr>
+            <tr>
+              <td><strong>현재 시제 (-아요/-어요)</strong></td>
+              <td>살다 → 살아요 / 먹다 → 먹어요</td>
+              <td>가다 → 가요 / 배우다 → 배워요</td>
+              <td data-i18n="errRow3">어간 모음이 ㅏ·ㅗ일 때만 ‘-아요’, 그 외는 ‘-어요’, ‘하다’는 항상 ‘해요’로 변합니다.</td>
+            </tr>
+            <tr>
+              <td><strong>정중한 요청 (-(으)세요)</strong></td>
+              <td>읽다 → 읽<strong>으세요</strong></td>
+              <td>보다 → 보<strong>세요</strong> / 만들다 → 만드세요</td>
+              <td data-i18n="errRow4">‘ㄹ’ 받침 동사(살다, 만들다, 열다)는 ‘ㄹ’이 탈락하고 ‘-세요’가 붙습니다. (만들으세요 ✕ → 만드세요 ○)</td>
+            </tr>
+            <tr>
+              <td><strong>이유 연결 (-아/어서 vs -(으)니까)</strong></td>
+              <td>먹어서 / 먹으니까</td>
+              <td>바빠서 / 바쁘니까</td>
+              <td data-i18n="errRow5">명령·청유문(‘-으세요’, ‘-읍시다’) 앞에서는 ‘-아/어서’를 쓸 수 없고 반드시 ‘-(으)니까’를 사용합니다.</td>
+            </tr>
+            <tr>
+              <td><strong>예정·추측 (-(으)ㄹ 거예요)</strong></td>
+              <td>읽<strong>을 거예요</strong></td>
+              <td>만나<strong>ㄹ 거예요</strong></td>
+              <td data-i18n="errRow6">초보자가 ‘것이에요’의 줄임말을 ‘거에요’로 틀려 적기 쉽습니다. 맞춤법은 항상 ‘거예요’입니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- AdSense Display Unit 2: Mid-content between reference and interactive clinic -->
+    <div class="ad-slot-panel" aria-label="스폰서 안내">
+      <span class="ad-label" data-i18n="adLabel">Advertisement · 학습 플랫폼 운영 지원</span>
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4043350704003158"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+    </div>
+
+    <!-- Section 5: Interactive Classroom Error-Correction Quiz -->
+    <section id="error-clinic" class="section" aria-labelledby="clinic-heading">
+      <span class="label-text" data-i18n="clinicKicker">실전 문법 클리닉</span>
+      <h2 id="clinic-heading" class="headline section-title" data-i18n-html="clinicTitle">교실에서 가장 많이 틀리는 <strong>12가지 문장 직접 고치기</strong></h2>
+      <p class="prose-measure" style="color: var(--on-surface-variant); margin-top: var(--space-sm);" data-i18n="clinicIntro">
+        외국인 학생들의 작문과 말하기 과제에서 실제로 반복된 오답 문장을 바탕으로 구성했습니다. 자연스러운 한국어 문장을 고르고 바로 해설을 확인하세요.
+      </p>
+
+      <div class="quiz-grid">
+        <div class="panel" id="quiz-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <span class="tag-pill" id="quiz-badge">문제 1 / 12</span>
+            <span class="label-text" id="quiz-topic-label">조사 선택</span>
+          </div>
+          <h3 class="headline" style="font-size: 1.25rem; margin-top: var(--space-xs);" id="quiz-question-text"></h3>
+          <p style="color: var(--on-surface-variant); font-size: 0.9375rem; margin: var(--space-xs) 0 0;" id="quiz-context-text"></p>
+
+          <div class="quiz-options" id="quiz-options"></div>
+
+          <div class="panel-sage" id="quiz-feedback" style="margin-top: var(--space-md); display: none;" aria-live="polite">
+            <strong id="quiz-feedback-title"></strong>
+            <p id="quiz-feedback-body" style="margin: var(--space-xs) 0 0;"></p>
+          </div>
+
+          <div style="margin-top: var(--space-md); display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="prevQuiz()" data-i18n="btnPrevQ">이전 문제</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="nextQuiz()" data-i18n="btnNextQ">다음 문제</button>
+          </div>
+        </div>
+
+        <aside class="panel">
+          <span class="label-text" data-i18n="clinicGuideLabel">자주 혼동하는 3대 핵심 포인트</span>
+          <h3 class="headline" style="font-size: 1.2rem; margin-top: var(--space-xs);" data-i18n="clinicGuideTitle">오답을 줄이는 사고 전환법</h3>
+          <ul style="padding-left: 1.2rem; margin: var(--space-md) 0 0; color: var(--on-surface-variant); display: flex; flex-direction: column; gap: var(--space-sm);">
+            <li data-i18n-html="clinicTip1"><strong>부정문 앞 조사:</strong> ‘저는 학생이 아니에요’처럼 ‘아니다/없다’ 앞에는 ‘은/는’보다 ‘이/가’가 자연스럽습니다.</li>
+            <li data-i18n-html="clinicTip2"><strong>이유 연결 제한:</strong> ‘비가 와서 우산을 쓰세요(✕)’는 비문입니다. 명령·제안 앞에는 ‘비가 오니까’를 씁니다.</li>
+            <li data-i18n-html="clinicTip3"><strong>감정 형용사의 3인칭:</strong> ‘친구가 기뻐요’ 대신 ‘친구가 기뻐해요’처럼 3인칭 감정에는 ‘-아/어하다’를 붙입니다.</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 6: Complete SeoulKomo Learning Archive (All 20 repository pages) -->
+    <section id="archive" class="section" aria-labelledby="archive-heading">
+      <span class="label-text" data-i18n="archiveKicker">SeoulKomo 전체 커리큘럼 지도</span>
+      <h2 id="archive-heading" class="headline section-title" data-i18n-html="archiveTitle">기초 문법부터 K-Pop 가사·TOPIK까지 <strong>20개 전문 학습실 바로가기</strong></h2>
+      <p class="prose-measure" style="color: var(--on-surface-variant); margin-top: var(--space-sm);" data-i18n="archiveIntro">
+        SeoulKomo 아카이브의 모든 독립 학습 페이지가 목적별로 연결되어 있습니다. 현재 실력과 관심사에 맞는 학습실을 선택해 깊이 있는 훈련을 이어 가세요.
+      </p>
+
+      <div class="archive-grid" id="archive-directory"></div>
+    </section>
+
+    <!-- Section 7: FAQ for Learners & AdSense Content Clarity -->
+    <section id="faq" class="section" aria-labelledby="faq-heading">
+      <span class="label-text" data-i18n="faqKicker">자주 묻는 질문</span>
+      <h2 id="faq-heading" class="headline section-title" data-i18n-html="faqTitle">SeoulKomo 학습 방법과 <strong>사이트 이용 안내</strong></h2>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary data-i18n="faq1Q">한국어를 전혀 모르는 완전 초보자도 바로 시작할 수 있나요?</summary>
+          <p data-i18n-html="faq1A">네. 먼저 상단의 발음 실험실에서 예사소리·거센소리·된소리 차이를 귀로 익힌 뒤, <a href="korean1.html">한국어 입문(Korean 1)</a>과 <a href="typing.html">한글 타자 훈련</a>을 병행하면 로마자 표기에 의존하지 않고 빠르게 한글 읽기와 쓰기를 마칠 수 있습니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq2Q">예문과 문법 설명은 기존 교재 내용을 그대로 가져온 것인가요?</summary>
+          <p data-i18n="faq2A">아닙니다. SeoulKomo의 모든 예문과 오류 교정 팁은 실제 교실 지도 경험을 바탕으로 저작권 침해 없이 새롭게 집필한 독창적 학습 콘텐츠입니다. TOPIK 대비와 실생활 회화에 바로 응용할 수 있도록 구성했습니다.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq3Q">K-Pop 가사 학습실은 초급자에게 너무 어렵지 않나요?</summary>
+          <p data-i18n="faq3A">가사 페이지마다 초급자도 따라올 수 있도록 핵심 어휘와 축약형 구어체 표현을 문장 단위로 풀어서 설명합니다. 본문 1~3단원의 기초 문법을 익힌 뒤 관심 있는 곡부터 가볍게 시작해 보세요.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq4Q">학습 진도와 사이트 운영 정책은 어디서 확인할 수 있나요?</summary>
+          <p data-i18n-html="faq4A">예문 익힘 체크와 퀴즈 점수는 현재 세션 환경에 맞춰 안전하게 보관되며 CSV로도 내려받을 수 있습니다. 플랫폼 운영 철학과 개인정보 처리 기준은 <a href="about.html">소개(About)</a> 및 <a href="privacy.html">개인정보처리방침(Privacy Policy)</a>에서 투명하게 안내합니다.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Footer connecting legal, structural, and core study pages -->
+    <footer class="site-footer" aria-label="사이트 하단 정보">
+      <div>
+        <strong style="font-size: 1.1rem;">SeoulKomo (englissi.github.io)</strong>
+        <p style="color: var(--on-surface-variant); max-width: 44ch; margin-top: var(--space-xs);" data-i18n="footerDesc">
+          외국인 학습자를 위한 무료 한국어 회화·문법·발음·문화 교육 아카이브입니다. 현장 교육자의 경험과 체계적인 언어 분석을 바탕으로 누구나 신뢰하고 학습할 수 있는 고품질 한국어 자료를 제공합니다.
+        </p>
+        <p class="label-text" style="margin-top: var(--space-md);">© 2026 SeoulKomo · All original lessons authored for open Korean education.</p>
+      </div>
+
+      <div>
+        <span class="label-text" data-i18n="footerColStudy">핵심 학습실</span>
+        <ul class="footer-list">
+          <li><a href="korean1.html">Korean 1 — 초급 문법 기초</a></li>
+          <li><a href="essential.html">Essential — 필수 회화 표현</a></li>
+          <li><a href="honorifics.html">Honorifics — 한국어 높임법</a></li>
+          <li><a href="korean_300_worksheet.html">300문장 실전 워크시트</a></li>
+          <li><a href="topik-guide.html">TOPIK 시험 완벽 가이드</a></li>
+          <li><a href="topik-essential-grammar.html">TOPIK 필수 문법 총정리</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <span class="label-text" data-i18n="footerColSite">정보 및 정책</span>
+        <ul class="footer-list">
+          <li><a href="about.html" data-i18n="linkAbout">플랫폼 소개 (About SeoulKomo)</a></li>
+          <li><a href="privacy.html" data-i18n="linkPrivacy">개인정보처리방침 (Privacy Policy)</a></li>
+          <li><a href="sitemap.xml" data-i18n="linkSitemap">사이트맵 (Sitemap XML)</a></li>
+          <li><a href="typing.html" data-i18n="linkTyping">한글 타자 연습기</a></li>
+          <li><a href="kpop.html" data-i18n="linkKpop">K-Pop 가사 학습 허브</a></li>
+          <li><a href="slang2026.html" data-i18n="linkSlang">2026 최신 한국어 트렌드 어휘</a></li>
+        </ul>
+      </div>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    // 1. UI Localization Dictionary (ko, en, es)
+    const UI_TEXT = {
+      ko: {
+        brandTag: `외국인을 위한 실전 한국어 스튜디오`,
+        navMethod: `교육 철학`,
+        navPhonetics: `발음 실험실`,
+        navCurriculum: `114개 실전 예문`,
+        navClinic: `오류 교정 퀴즈`,
+        navArchive: `전체 자료실`,
+        heroBadge: `E-E-A-T 현장 강의 노하우 기반 커리큘럼`,
+        heroTitle: `로마자 표기를 버리고, <strong>살아 있는 한국어 문장</strong>으로 사고하기`,
+        heroLede: `수년간 다국적 학습자들과 교실에서 직접 부딪히며 축적한 오답 패턴과 교정 노하우를 담았습니다. 한국인의 일상 호흡에 맞춘 초급·중급 회화 어휘와 문법, 그리고 114개의 순수 창작 실전 예문으로 자연스러운 한국어 감각을 기르세요.`,
+        heroCtaPrimary: `114개 예문 탐색하기`,
+        heroCtaTyping: `한글 타자·K-Pop 훈련`,
+        heroCtaWorksheet: `300문장 워크시트`,
+        trackerLabel: `내 학습 현황`,
+        trackerTitle: `오늘의 한국어 마스터리`,
+        trackerEmpty: `예문 카드에서 '익힘 완료'를 누르면 학습 진도가 저장됩니다.`,
+        trackerActive: `학습 기록이 자동으로 보관되고 있습니다.`,
+        kpiMasteredLabel: `익힌 실전 문장`,
+        kpiQuizLabel: `오류 교정 퀴즈`,
+        progressLabel: `전체 커리큘럼 달성률`,
+        btnExport: `학습 기록 CSV 내보내기`,
+        btnReset: `진도 초기화`,
+        btnResetArmed: `한 번 더 누르면 초기화됩니다`,
+        adLabel: `Advertisement · 학습 플랫폼 운영 지원`,
+        methodKicker: `강의실 경험에서 나온 세 가지 원칙`,
+        methodTitle: `외국인 학습자가 가장 자주 멈추는 지점과 <strong>교실 안 해법</strong>`,
+        methodIntro: `시중 교재의 기계적인 번역 문장만 외운 학생들은 서울의 카페나 회사에서 막상 한마디도 꺼내지 못할 때가 많습니다. SeoulKomo는 영어권·스페인어권 학습자를 직접 지도하며 발견한 모국어 간섭 현상을 정면으로 다룹니다.`,
+        pillar1Tag: `원칙 01 · 탈로마자 음운 훈련`,
+        pillar1Title: `알파벳 근사 표기를 초기에 끊어야 하는 이유`,
+        pillar1Body: `'ㄱ, ㅋ, ㄲ'을 g/k/kk로 적는 순간 한국어 청취와 발음이 영구히 왜곡됩니다. 입술의 긴장도와 거센 숨의 세기를 한글 자모 자체와 연결하고, 한글 두벌식 타자 연습으로 손끝이 먼저 글자 블록을 기억하게 합니다.`,
+        pillar2Tag: `원칙 02 · 조사와 어미의 맥락화`,
+        pillar2Title: `‘은/는’과 ‘이/가’를 문법 용어 대신 상황으로 익히기`,
+        pillar2Body: `주격·보조사라는 문법 용어보다 '화제를 바꾸거나 대조할 때는 은/는, 눈앞의 새로운 사실을 처음 짚을 때는 이/가'라는 직관을 실제 대화 속에서 체화하면 어색한 번역투 문장이 절반 이하로 줄어듭니다.`,
+        pillar3Tag: `원칙 03 · 받침 규칙과 불규칙 활용`,
+        pillar3Title: `외우지 말고 소리의 편리함으로 이해하기`,
+        pillar3Body: `'듣다 → 들으세요', '돕다 → 도우세요' 같은 불규칙 활용은 예외가 아니라 한국어 화자가 발음을 부드럽게 이어 가기 위해 만든 규칙입니다. 음성 합성 듣기와 짝지은 반복 발화로 자연스럽게 굳혀 줍니다.`,
+        phoneticsKicker: `실시간 발음 대조 실험실`,
+        phoneticsTitle: `예사소리·거센소리·된소리 <strong>삼중 대립 청취 훈련</strong>`,
+        phoneticsIntro: `영어와 스페인어에는 없는 한국어 자음의 삼중 대립(예사소리·거센소리·된소리)을 직접 눌러 듣고 입 모양 차이를 확인해 보세요. 브라우저 음성 합성(ko-KR)을 통해 즉시 발음을 들을 수 있습니다.`,
+        triad1Label: `연구개음 · 혀뿌리와 여린입천장`,
+        triad2Label: `치조음 · 혀끝과 윗잇몸`,
+        triad3Label: `양순음 · 두 입술`,
+        triad4Label: `경구개음 · 입천장 마찰 파찰`,
+        typePlain: `예사소리`,
+        typeAspirated: `거센소리`,
+        typeTensed: `된소리`,
+        phoneticCoachLabel: `교실 발음 코칭 노트`,
+        phoneticDefaultNote: `위 자모 버튼을 선택하면 한국어 음성 발음과 조음 위치 가이드가 여기에 표시됩니다.`,
+        currKicker: `초급 1부터 중급 연결어미까지`,
+        currTitle: `교실 오류 교정 팁이 담긴 <strong>114개 순수 창작 실전 예문</strong>`,
+        currIntro: `6개 핵심 단원으로 구성된 회화·문법 문장 데이터베이스입니다. 단원을 선택하거나 키워드로 검색해 소리 내어 듣고, 익힌 문장을 직접 체크하며 학습 기록을 관리해 보세요.`,
+        searchLabel: `문장·문법·번역 검색`,
+        levelLabel: `난이도 필터`,
+        levelAll: `전체 단계 (초급~중급)`,
+        levelA1: `초급 입문 (A1)`,
+        levelA2: `초급 회화 (A2)`,
+        levelB1: `중급 도약 (B1)`,
+        filterViewLabel: `보기 필터`,
+        btnUnmastered: `미학습 문장만 보기`,
+        modAll: `전체 6단원 (114)`,
+        mod1: `1. 첫인사와 정체성 (19)`,
+        mod2: `2. 동네 생활과 위치·숫자 (19)`,
+        mod3: `3. 식습관·카페·일상 동작 (19)`,
+        mod4: `4. 과거 경험과 주말 계획 (19)`,
+        mod5: `5. 정중한 부탁과 불규칙 활용 (19)`,
+        mod6: `6. 이유·대조·가능성의 중급 연결 (19)`,
+        grammarFocusLabel: `핵심 문법 포인트`,
+        tableKicker: `한눈에 보는 문법 대조표`,
+        tableTitle: `받침 유무와 어간 끝소리에 따른 <strong>핵심 문법 결합 규칙</strong>`,
+        tableIntro: `한국어 초급·중급 학습자가 문장을 만들 때 가장 먼저 확인해야 할 기준은 '앞 음절에 받침이 있는가'입니다. 아래 표로 규칙과 대표 오류를 즉시 점검하세요.`,
+        thPattern: `문법 항목`,
+        thWithBatchim: `받침 있음 (자음 끝)`,
+        thNoBatchim: `받침 없음 (모음 끝)`,
+        thClassroomError: `교실 단골 오류 및 교정`,
+        errRow1: `‘의사이에요’처럼 모음 뒤에 ‘이에요’를 붙이는 실수 잦음 → 받침이 없으면 반드시 ‘예요’로 축약합니다.`,
+        errRow2: `부정문(‘아니에요’, ‘없어요’) 앞에서는 원칙적으로 ‘이/가’를 씁니다. (예: 저는 한국 사람이 아니에요.)`,
+        errRow3: `어간 모음이 ㅏ·ㅗ일 때만 ‘-아요’, 그 외는 ‘-어요’, ‘하다’는 항상 ‘해요’로 변합니다.`,
+        errRow4: `‘ㄹ’ 받침 동사(살다, 만들다, 열다)는 ‘ㄹ’이 탈락하고 ‘-세요’가 붙습니다. (만들으세요 ✕ → 만드세요 ○)`,
+        errRow5: `명령·청유문(‘-으세요’, ‘-읍시다’) 앞에서는 ‘-아/어서’를 쓸 수 없고 반드시 ‘-(으)니까’를 사용합니다.`,
+        errRow6: `초보자가 ‘것이에요’의 줄임말을 ‘거에요’로 틀려 적기 쉽습니다. 맞춤법은 항상 ‘거예요’입니다.`,
+        clinicKicker: `실전 문법 클리닉`,
+        clinicTitle: `교실에서 가장 많이 틀리는 <strong>12가지 문장 직접 고치기</strong>`,
+        clinicIntro: `외국인 학생들의 작문과 말하기 과제에서 실제로 반복된 오답 문장을 바탕으로 구성했습니다. 자연스러운 한국어 문장을 고르고 바로 해설을 확인하세요.`,
+        btnPrevQ: `이전 문제`,
+        btnNextQ: `다음 문제`,
+        clinicGuideLabel: `자주 혼동하는 3대 핵심 포인트`,
+        clinicGuideTitle: `오답을 줄이는 사고 전환법`,
+        clinicTip1: `<strong>부정문 앞 조사:</strong> ‘저는 학생이 아니에요’처럼 ‘아니다/없다’ 앞에는 ‘은/는’보다 ‘이/가’가 자연스럽습니다.`,
+        clinicTip2: `<strong>이유 연결 제한:</strong> ‘비가 와서 우산을 쓰세요(✕)’는 비문입니다. 명령·제안 앞에는 ‘비가 오니까’를 씁니다.`,
+        clinicTip3: `<strong>감정 형용사의 3인칭:</strong> ‘친구가 기뻐요’ 대신 ‘친구가 기뻐해요’처럼 3인칭 감정에는 ‘-아/어하다’를 붙입니다.`,
+        archiveKicker: `SeoulKomo 전체 커리큘럼 지도`,
+        archiveTitle: `기초 문법부터 K-Pop 가사·TOPIK까지 <strong>20개 전문 학습실 바로가기</strong>`,
+        archiveIntro: `SeoulKomo 아카이브의 모든 독립 학습 페이지가 목적별로 연결되어 있습니다. 현재 실력과 관심사에 맞는 학습실을 선택해 깊이 있는 훈련을 이어 가세요.`,
+        faqKicker: `자주 묻는 질문`,
+        faqTitle: `SeoulKomo 학습 방법과 <strong>사이트 이용 안내</strong>`,
+        faq1Q: `한국어를 전혀 모르는 완전 초보자도 바로 시작할 수 있나요?`,
+        faq1A: `네. 먼저 상단의 발음 실험실에서 예사소리·거센소리·된소리 차이를 귀로 익힌 뒤, <a href="korean1.html">한국어 입문(Korean 1)</a>과 <a href="typing.html">한글 타자 훈련</a>을 병행하면 로마자 표기에 의존하지 않고 빠르게 한글 읽기와 쓰기를 마칠 수 있습니다.`,
+        faq2Q: `예문과 문법 설명은 기존 교재 내용을 그대로 가져온 것인가요?`,
+        faq2A: `아닙니다. SeoulKomo의 모든 예문과 오류 교정 팁은 실제 교실 지도 경험을 바탕으로 저작권 침해 없이 새롭게 집필한 독창적 학습 콘텐츠입니다. TOPIK 대비와 실생활 회화에 바로 응용할 수 있도록 구성했습니다.`,
+        faq3Q: `K-Pop 가사 학습실은 초급자에게 너무 어렵지 않나요?`,
+        faq3A: `가사 페이지마다 초급자도 따라올 수 있도록 핵심 어휘와 축약형 구어체 표현을 문장 단위로 풀어서 설명합니다. 본문 1~3단원의 기초 문법을 익힌 뒤 관심 있는 곡부터 가볍게 시작해 보세요.`,
+        faq4Q: `학습 진도와 사이트 운영 정책은 어디서 확인할 수 있나요?`,
+        faq4A: `예문 익힘 체크와 퀴즈 점수는 현재 세션 환경에 맞춰 안전하게 보관되며 CSV로도 내려받을 수 있습니다. 플랫폼 운영 철학과 개인정보 처리 기준은 <a href="about.html">소개(About)</a> 및 <a href="privacy.html">개인정보처리방침(Privacy Policy)</a>에서 투명하게 안내합니다.`,
+        footerDesc: `외국인 학습자를 위한 무료 한국어 회화·문법·발음·문화 교육 아카이브입니다. 현장 교육자의 경험과 체계적인 언어 분석을 바탕으로 누구나 신뢰하고 학습할 수 있는 고품질 한국어 자료를 제공합니다.`,
+        footerColStudy: `핵심 학습실`,
+        footerColSite: `정보 및 정책`,
+        linkAbout: `플랫폼 소개 (About SeoulKomo)`,
+        linkPrivacy: `개인정보처리방침 (Privacy Policy)`,
+        linkSitemap: `사이트맵 (Sitemap XML)`,
+        linkTyping: `한글 타자 연습기`,
+        linkKpop: `K-Pop 가사 학습 허브`,
+        linkSlang: `2026 최신 한국어 트렌드 어휘`,
+        listenBtn: `발음 듣기`,
+        markBtn: `익힘 완료`,
+        markedBtn: `익힘 완료됨`,
+        tipPrefix: `교정 팁: `,
+        soundPrefix: `실제 연음 발음: `
+      },
+      en: {
+        brandTag: `Practical Korean Studio for Global Learners`,
+        navMethod: `Teaching Method`,
+        navPhonetics: `Phonetics Lab`,
+        navCurriculum: `114 Sentences`,
+        navClinic: `Error Clinic`,
+        navArchive: `Full Archive`,
+        heroBadge: `Classroom-Tested E-E-A-T Korean Curriculum`,
+        heroTitle: `Drop Romanization Early, Think in <strong>Real Korean Sentences</strong>`,
+        heroLede: `Built from years of classroom coaching with English and Spanish speakers, SeoulKomo addresses the exact interference mistakes learners make. Master beginner-to-intermediate conversation, grammar rules, and 114 original practical sentences.`,
+        heroCtaPrimary: `Explore 114 Sentences`,
+        heroCtaTyping: `Hangul Typing & K-Pop`,
+        heroCtaWorksheet: `300-Sentence Worksheet`,
+        trackerLabel: `Study Progress`,
+        trackerTitle: `Today's Korean Mastery`,
+        trackerEmpty: `Check 'Mark Mastered' on any sentence card to save your progress.`,
+        trackerActive: `Your learning progress is saved automatically.`,
+        kpiMasteredLabel: `Mastered Sentences`,
+        kpiQuizLabel: `Error Clinic Score`,
+        progressLabel: `Curriculum Completion`,
+        btnExport: `Export Progress CSV`,
+        btnReset: `Reset Progress`,
+        btnResetArmed: `Click again to confirm reset`,
+        adLabel: `Advertisement · Supporting Free Korean Education`,
+        methodKicker: `Three Core Classroom Principles`,
+        methodTitle: `Where Global Learners Pause Most — and <strong>How We Fix It</strong>`,
+        methodIntro: `Students who memorize robotic textbook translations often freeze in a Seoul café. Here are the three habits we train in class from day one.`,
+        pillar1Tag: `Pillar 01 · Phonetics Without Romanization`,
+        pillar1Title: `Why Approximating Hangul in Latin Letters Fails`,
+        pillar1Body: `Labeling ㄱ/ㅋ/ㄲ as g/k/kk distorts your ear permanently. Connect breath pressure and vocal tension directly to Hangul blocks and build muscle memory through native 2-set keyboard typing.`,
+        pillar2Tag: `Pillar 02 · Particles in Context`,
+        pillar2Title: `Feel '은/는' vs '이/가' Through Situations, Not Jargon`,
+        pillar2Body: `Instead of abstract terms, anchor on contrast and topic shifts for 은/는 versus introducing a fresh fact right in front of you for 이/가.`,
+        pillar3Tag: `Pillar 03 · Sound-Driven Irregulars`,
+        pillar3Title: `Understand Irregular Verbs as Smooth Speech`,
+        pillar3Body: `Forms like 듣다 → 들으세요 and 돕다 → 도우세요 aren't random exceptions; they exist to keep vowels flowing comfortably across syllables.`,
+        phoneticsKicker: `Interactive Contrast Lab`,
+        phoneticsTitle: `Plain, Aspirated & Tensed <strong>Consonant Triad Trainer</strong>`,
+        phoneticsIntro: `Click each Hangul block to hear Korean speech synthesis (ko-KR) and read articulatory coaching on breath force and throat tension.`,
+        triad1Label: `Velar · Back of Tongue`,
+        triad2Label: `Alveolar · Tongue Tip`,
+        triad3Label: `Bilabial · Both Lips`,
+        triad4Label: `Palatal · Affricate`,
+        typePlain: `Plain`,
+        typeAspirated: `Aspirated`,
+        typeTensed: `Tensed`,
+        phoneticCoachLabel: `Classroom Pronunciation Coach`,
+        phoneticDefaultNote: `Select any syllable above to hear native Korean speech and view articulatory tips.`,
+        currKicker: `Beginner A1 to Intermediate B1`,
+        currTitle: `<strong>114 Original Sentences</strong> with Classroom Error-Correction Notes`,
+        currIntro: `Browse 6 structured modules of everyday Korean conversation and grammar. Filter by level or keyword, listen aloud, and track mastered cards.`,
+        searchLabel: `Search Korean, grammar, or translation`,
+        levelLabel: `Proficiency Level`,
+        levelAll: `All Levels (A1–B1)`,
+        levelA1: `Beginner Foundations (A1)`,
+        levelA2: `Daily Conversation (A2)`,
+        levelB1: `Intermediate Connectors (B1)`,
+        filterViewLabel: `Display Filter`,
+        btnUnmastered: `Unmastered Only`,
+        modAll: `All 6 Modules (114)`,
+        mod1: `1. Introductions & Identity (19)`,
+        mod2: `2. Neighborhood, Location & Numbers (19)`,
+        mod3: `3. Food, Cafés & Daily Routines (19)`,
+        mod4: `4. Past Stories & Weekend Plans (19)`,
+        mod5: `5. Polite Requests & Irregulars (19)`,
+        mod6: `6. Reasons, Contrast & Ability (19)`,
+        grammarFocusLabel: `Core Grammar Focus`,
+        tableKicker: `Quick Reference Matrix`,
+        tableTitle: `Batchim & Stem-Ending <strong>Conjugation Rules</strong>`,
+        tableIntro: `The first question in Korean conjugation is always whether the preceding syllable ends in a final consonant (batchim).`,
+        thPattern: `Grammar Pattern`,
+        thWithBatchim: `Ends in Consonant (Batchim)`,
+        thNoBatchim: `Ends in Vowel (No Batchim)`,
+        thClassroomError: `Common Classroom Mistake & Fix`,
+        errRow1: `Avoid attaching 이에요 after vowels (의사이에요 ✕). Use 예요 when there is no batchim.`,
+        errRow2: `Before negative verbs (아니에요, 없어요), pair the noun with 이/가 rather than 은/는.`,
+        errRow3: `Use -아요 only when the last stem vowel is ㅏ or ㅗ; all others take -어요; 하다 becomes 해요.`,
+        errRow4: `Stems ending in ㄹ (만들다, 살다) drop ㄹ before -세요 (만들으세요 ✕ → 만드세요 ○).`,
+        errRow5: `Never place -아/어서 before commands (-으세요) or suggestions (-읍시다); switch to -(으)니까.`,
+        errRow6: `Always spell the future marker as 거예요, not 거에요.`,
+        clinicKicker: `Interactive Grammar Clinic`,
+        clinicTitle: `Fix the <strong>12 Most Frequent Classroom Mistakes</strong>`,
+        clinicIntro: `Each question is modeled on real learner errors observed in writing and speaking drills. Select the natural Korean sentence to see why.`,
+        btnPrevQ: `Previous`,
+        btnNextQ: `Next Question`,
+        clinicGuideLabel: `Three Mental Shifts`,
+        clinicGuideTitle: `How to Stop Translating Word-for-Word`,
+        clinicTip1: `<strong>Negation Particle:</strong> Pair 아니다/없다 with 이/가 rather than 은/는 in neutral statements.`,
+        clinicTip2: `<strong>Reason + Command:</strong> Use -(으)니까 whenever the second clause is a request or command.`,
+        clinicTip3: `<strong>Third-Person Feelings:</strong> Add -아/어하다 when describing someone else's emotion (친구가 기뻐해요).`,
+        archiveKicker: `Complete SeoulKomo Directory`,
+        archiveTitle: `Direct Links to All <strong>20 Specialized Study Rooms</strong>`,
+        archiveIntro: `Explore every dedicated resource in the SeoulKomo repository—from foundational worksheets and honorifics to TOPIK grammar and K-Pop lyric breakdowns.`,
+        faqKicker: `Frequently Asked Questions`,
+        faqTitle: `How SeoulKomo Works & <strong>Content Transparency</strong>`,
+        faq1Q: `Can complete beginners start right away without knowing Hangul?`,
+        faq1A: `Yes. Start with the Phonetics Lab above, then practice on <a href="korean1.html">Korean 1</a> and the <a href="typing.html">Hangul Typing Trainer</a> to eliminate Romanization early.`,
+        faq2Q: `Are these sentences copied from commercial textbooks?`,
+        faq2A: `No. Every dialogue, explanation, and error-correction tip on SeoulKomo is freshly authored from real teaching experience, free of copyright restrictions.`,
+        faq3Q: `Are the K-Pop lyric lessons too hard for beginners?`,
+        faq3A: `Each song guide breaks down colloquial contractions and key vocabulary line by line so learners from Module 1–3 upward can follow comfortably.`,
+        faq4Q: `Where can I check site policies and progress export?`,
+        faq4A: `Your progress is stored safely for the active session and can be exported to CSV anytime. Full site policies are in <a href="about.html">About</a> and <a href="privacy.html">Privacy Policy</a>.`,
+        footerDesc: `Free Korean conversation, grammar, phonetics, and cultural education archive for global learners. Built with authentic pedagogical expertise.`,
+        footerColStudy: `Core Study Rooms`,
+        footerColSite: `Site & Policies`,
+        linkAbout: `About SeoulKomo`,
+        linkPrivacy: `Privacy Policy`,
+        linkSitemap: `Sitemap XML`,
+        linkTyping: `Hangul Typing Trainer`,
+        linkKpop: `K-Pop Lyrics Hub`,
+        linkSlang: `2026 Korean Slang Guide`,
+        listenBtn: `Listen`,
+        markBtn: `Mark Mastered`,
+        markedBtn: `Mastered`,
+        tipPrefix: `Teacher Tip: `,
+        soundPrefix: `Natural Sound: `
+      },
+      es: {
+        brandTag: `Estudio Práctico de Coreano para Hispanohablantes`,
+        navMethod: `Método`,
+        navPhonetics: `Fonética`,
+        navCurriculum: `114 Oraciones`,
+        navClinic: `Clínica de Errores`,
+        navArchive: `Archivo`,
+        heroBadge: `Currículo de Coreano Basado en Experiencia Docente`,
+        heroTitle: `Deja la Romanización y Piensa en <strong>Coreano Real</strong>`,
+        heroLede: `Creado tras años de enseñanza en aula con estudiantes hispanohablantes y angloparlantes. Domina vocabulario conversacional, gramática esencial e intermedia y 114 oraciones prácticas originales con consejos para evitar errores frecuentes.`,
+        heroCtaPrimary: `Explorar 114 Oraciones`,
+        heroCtaTyping: `Mecanografía Hangul y K-Pop`,
+        heroCtaWorksheet: `Guía de 300 Oraciones`,
+        trackerLabel: `Tu Progreso`,
+        trackerTitle: `Dominio del Coreano Hoy`,
+        trackerEmpty: `Pulsa 'Dominado' en cualquier tarjeta para guardar tu avance.`,
+        trackerActive: `Tu progreso de estudio se guarda automáticamente.`,
+        kpiMasteredLabel: `Oraciones Dominadas`,
+        kpiQuizLabel: `Clínica Gramatical`,
+        progressLabel: `Avance del Currículo`,
+        btnExport: `Exportar CSV`,
+        btnReset: `Reiniciar Avance`,
+        btnResetArmed: `Pulsa otra vez para confirmar`,
+        adLabel: `Advertisement · Apoyo a la educación gratuita`,
+        methodKicker: `Tres Principios de Aula`,
+        methodTitle: `Dónde Dudan los Estudiantes y <strong>Cómo Corregirlo</strong>`,
+        methodIntro: `Memorizar traducciones rígidas bloquea la conversación real. Aquí tienes los tres hábitos que entrenamos desde la primera clase.`,
+        pillar1Tag: `Pilar 01 · Fonética sin Romanización`,
+        pillar1Title: `Por Qué Abandonar las Letras Latinas al Inicio`,
+        pillar1Body: `Asociar ㄱ/ㅋ/ㄲ con g/k/kk distorsiona la escucha. Conecta la fuerza del aire y la tensión glótica directamente con el Hangul mediante práctica de teclado.`,
+        pillar2Tag: `Pilar 02 · Partículas en Contexto`,
+        pillar2Title: `Sentir '은/는' frente a '이/가' con Situaciones Reales`,
+        pillar2Body: `Usa 은/는 para marcar contraste o cambio de tema, e 이/가 para señalar un hecho nuevo frente a ti.`,
+        pillar3Tag: `Pilar 03 · Irregulares por Comodidad Sonora`,
+        pillar3Title: `Entender los Verbos Irregulares sin Memorizar a Ciegas`,
+        pillar3Body: `Cambios como 듣다 → 들으세요 o 돕다 → 도우세요 existen para suavizar la transición entre vocales y consonantes.`,
+        phoneticsKicker: `Laboratorio de Contraste Fonético`,
+        phoneticsTitle: `Tríadas Consonánticas: <strong>Simple, Aspirada y Tensa</strong>`,
+        phoneticsIntro: `Pulsa cada sílaba Hangul para escuchar la síntesis de voz (ko-KR) y leer indicaciones articulatorias precisas.`,
+        triad1Label: `Velar · Parte posterior de la lengua`,
+        triad2Label: `Alveolar · Punta de la lengua`,
+        triad3Label: `Bilabial · Ambos labios`,
+        triad4Label: `Palatal · Africada`,
+        typePlain: `Simple`,
+        typeAspirated: `Aspirada`,
+        typeTensed: `Tensa`,
+        phoneticCoachLabel: `Nota de Pronunciación en Aula`,
+        phoneticDefaultNote: `Elige cualquier bloque arriba para escuchar el audio en coreano y ver la guía articulatoria.`,
+        currKicker: `De Nivel Básico A1 a Intermedio B1`,
+        currTitle: `<strong>114 Oraciones Originales</strong> con Notas de Corrección Docente`,
+        currIntro: `Explora 6 módulos temáticos de conversación y gramática. Filtra por nivel o palabra clave, escucha cada frase y registra tu avance.`,
+        searchLabel: `Buscar en coreano, gramática o traducción`,
+        levelLabel: `Nivel`,
+        levelAll: `Todos los Niveles (A1–B1)`,
+        levelA1: `Básico Inicial (A1)`,
+        levelA2: `Conversación Básica (A2)`,
+        levelB1: `Conectores Intermedios (B1)`,
+        filterViewLabel: `Filtro de Vista`,
+        btnUnmastered: `Solo Pendientes`,
+        modAll: `Los 6 Módulos (114)`,
+        mod1: `1. Saludos e Identidad (19)`,
+        mod2: `2. Barrio, Ubicación y Números (19)`,
+        mod3: `3. Comida, Café y Rutina (19)`,
+        mod4: `4. Pasado y Planes de Fin de Semana (19)`,
+        mod5: `5. Peticiones Corteses e Irregulares (19)`,
+        mod6: `6. Causa, Contraste y Capacidad (19)`,
+        grammarFocusLabel: `Foco Gramatical`,
+        tableKicker: `Tabla de Referencia Rápida`,
+        tableTitle: `Reglas de Unión Según <strong>Consonante Final (Batchim)</strong>`,
+        tableIntro: `El primer paso al conjugar en coreano es comprobar si la sílaba anterior termina en consonante final (batchim).`,
+        thPattern: `Estructura`,
+        thWithBatchim: `Con Batchim (Consonante)`,
+        thNoBatchim: `Sin Batchim (Vocal)`,
+        thClassroomError: `Error Típico y Corrección`,
+        errRow1: `No añadas 이에요 tras vocal (의사이에요 ✕). Usa 예요 si no hay batchim.`,
+        errRow2: `Antes de verbos negativos (아니에요, 없어요) usa 이/가 en lugar de 은/는.`,
+        errRow3: `Usa -아요 solo con vocales ㅏ/ㅗ; el resto lleva -어요 y 하다 pasa a 해요.`,
+        errRow4: `Los verbos en ㄹ (만들다, 살다) pierden la ㄹ ante -세요 (만드세요 ○).`,
+        errRow5: `No uses -아/어서 antes de imperativos (-으세요) o sugerencias; cambia a -(으)니까.`,
+        errRow6: `La forma correcta del futuro es 거예요, nunca 거에요.`,
+        clinicKicker: `Clínica Interactiva de Gramática`,
+        clinicTitle: `Corrige los <strong>12 Errores Más Comunes en Clase</strong>`,
+        clinicIntro: `Basado en errores reales de redacción y conversación. Elige la oración correcta para leer la explicación pedagógica.`,
+        btnPrevQ: `Anterior`,
+        btnNextQ: `Siguiente`,
+        clinicGuideLabel: `Tres Cambios de Mentalidad`,
+        clinicGuideTitle: `Cómo Dejar de Traducir Palabra por Palabra`,
+        clinicTip1: `<strong>Partícula en Negación:</strong> Usa 이/가 ante 아니다 o 없다 en enunciados neutros.`,
+        clinicTip2: `<strong>Causa + Mandato:</strong> Usa -(으)니까 cuando la segunda cláusula pide o ordena algo.`,
+        clinicTip3: `<strong>Emociones de Terceros:</strong> Usa -아/어하다 para describir lo que siente otra persona.`,
+        archiveKicker: `Mapa Completo de SeoulKomo`,
+        archiveTitle: `Acceso Directo a las <strong>20 Salas de Estudio Especializadas</strong>`,
+        archiveIntro: `Conecta con todas las páginas del repositorio: guías de estudio, honoríficos, gramática TOPIK, historias y análisis de letras K-Pop.`,
+        faqKicker: `Preguntas Frecuentes`,
+        faqTitle: `Metodología SeoulKomo y <strong>Transparencia del Sitio</strong>`,
+        faq1Q: `¿Puedo empezar desde cero sin saber leer Hangul?`,
+        faq1A: `Sí. Empieza con el Laboratorio Fonético arriba y combina <a href="korean1.html">Korean 1</a> con el <a href="typing.html">entrenador de mecanografía</a>.`,
+        faq2Q: `¿Las oraciones están copiadas de libros comerciales?`,
+        faq2A: `No. Todo el material de SeoulKomo es contenido original redactado a partir de experiencia docente real, libre de plagio.`,
+        faq3Q: `¿Las lecciones de letras K-Pop son difíciles para principiantes?`,
+        faq3A: `Cada canción explica contracciones coloquiales y vocabulario línea por línea para facilitar la lectura desde el nivel básico.`,
+        faq4Q: `¿Dónde consulto las políticas del sitio y la exportación de avance?`,
+        faq4A: `Puedes exportar tu progreso en CSV cuando quieras y revisar nuestra política en <a href="about.html">About</a> y <a href="privacy.html">Privacy Policy</a>.`,
+        footerDesc: `Archivo educativo gratuito de conversación, gramática, fonética y cultura coreana para estudiantes internacionales.`,
+        footerColStudy: `Salas Principales`,
+        footerColSite: `Información y Políticas`,
+        linkAbout: `Acerca de SeoulKomo (About)`,
+        linkPrivacy: `Política de Privacidad`,
+        linkSitemap: `Mapa del Sitio (XML)`,
+        linkTyping: `Mecanografía Hangul`,
+        linkKpop: `Centro de Letras K-Pop`,
+        linkSlang: `Vocabulario Tendencia 2026`,
+        listenBtn: `Escuchar`,
+        markBtn: `Dominado`,
+        markedBtn: `Completado`,
+        tipPrefix: `Consejo: `,
+        soundPrefix: `Pronunciación natural: `
+      }
+    };
+
+    // 2. Module metadata (6 modules x 19 sentences = 114 original practical sentences; zero MICE content)
+    const MODULES_META = {
+      all: {
+        badge: { ko: `전체 통합 과정 · 114문장`, en: `Full Curriculum · 114 Sentences`, es: `Currículo Completo · 114 Oraciones` },
+        title: {
+          ko: `초급부터 중급까지, 한국어 문장의 뼈대를 세우는 114개의 장면`,
+          en: `114 Scenes Building Your Korean Spine from A1 to B1`,
+          es: `114 Escenas para Construir tu Coreano de A1 a B1`
+        },
+        desc: {
+          ko: `각 문장은 서울 생활과 교실 대화를 바탕으로 새롭게 집필한 실용 예문입니다. 문장마다 실수하기 쉬운 발음 연음과 교정 팁을 함께 확인하세요.`,
+          en: `Every sentence is newly authored around everyday Seoul life and real classroom conversations, paired with liaison sound guides and teacher tips.`,
+          es: `Cada oración está redactada originalmente en torno a la vida diaria en Seúl, con guía de enlace fonético y consejos de clase.`
+        },
+        grammar: `N이에요/예요 · 은/는 vs 이/가 · -아/어요 · -았/었어요 · -(으)ㄹ 거예요 · -(으)세요 · -아/어서 · -지만 · -(으)ㄹ 수 있다`
+      },
+      m1: {
+        badge: { ko: `1단원 · 초급 입문 A1`, en: `Module 1 · Foundations A1`, es: `Módulo 1 · Base A1` },
+        title: { ko: `첫인사, 국적, 직업과 자기소개 바로잡기`, en: `Greetings, Nationality, Professions & Identity`, es: `Saludos, Nacionalidad y Presentación` },
+        desc: {
+          ko: `첫 수업에서 가장 먼저 배우지만 받침 유무에 따른 '이에요/예요' 선택과 부정문 앞 조사 '이/가' 때문에 실수가 잦은 핵심 표현을 모았습니다.`,
+          en: `Master the essential copula 이에요/예요, topic contrast 은/는, and negative subject markers 이/가 without stiff textbook phrasing.`,
+          es: `Domina la cópula 이에요/예요, el contraste 은/는 y la partícula negativa 이/가 con naturalidad.`
+        },
+        grammar: `N이에요/예요 · 은/는 · 이/가 아니에요 · 제/저의`
+      },
+      m2: {
+        badge: { ko: `2단원 · 초급 입문 A1`, en: `Module 2 · Foundations A1`, es: `Módulo 2 · Base A1` },
+        title: { ko: `동네 생활, 사물 위치, 고유어·한자어 숫자`, en: `Neighborhood Places, Positions & Number Systems`, es: `Barrio, Ubicación y Sistemas Numéricos` },
+        desc: {
+          ko: `길 묻기와 방 안 위치 설명에 필수적인 '-에 있어요/없어요', 그리고 개수(한 개, 두 명)와 가격·시간(몇 시 몇 분)에서 숫자가 섞이는 혼란을 정리합니다.`,
+          en: `Separate native Korean counters from Sino-Korean prices, minutes, and phone numbers while describing exact locations with 에 있어요.`,
+          es: `Distingue los contadores coreanos puros de los números sino-coreanos y ubica lugares con 에 있어요/없어요.`
+        },
+        grammar: `N에 있어요/없어요 · 위/아래/옆/앞 · 고유어 수량 명사 · 한자어 숫자`
+      },
+      m3: {
+        badge: { ko: `3단원 · 초급 회화 A2`, en: `Module 3 · Conversation A2`, es: `Módulo 3 · Conversación A2` },
+        title: { ko: `식습관, 카페 주문, 취향과 부정 표현`, en: `Food Habits, Café Orders, Likes & Negation`, es: `Comida, Cafetería, Gustos y Negación` },
+        desc: {
+          ko: `음식점과 카페에서 당황하지 않고 주문하고, '안 먹어요'와 '못 먹어요'의 미묘한 의지·능력 차이를 명확하게 구별하는 연습을 합니다.`,
+          en: `Order comfortably at Korean cafés and restaurants while separating intentional negation (안) from inability (못).`,
+          es: `Pide comida en cafeterías y distingue con precisión entre negación voluntaria (안) e imposibilidad (못).`
+        },
+        grammar: `-아/어요 · 을/를 · 안 V vs 못 V · -고 싶다`
+      },
+      m4: {
+        badge: { ko: `4단원 · 초급 회화 A2`, en: `Module 4 · Conversation A2`, es: `Módulo 4 · Conversación A2` },
+        title: { ko: `어제의 기억, 날씨 변화, 다가오는 주말 계획`, en: `Past Experiences, Weather & Weekend Plans`, es: `Pasado, Clima y Planes de Fin de Semana` },
+        desc: {
+          ko: `과거 시제 '-았/었어요'와 미래 계획 '-(으)ㄹ 거예요', 그리고 시간 조사 '에'를 붙이는 명사(금요일에)와 붙이지 않는 명사(오늘, 어제, 내일)를 완벽히 구분합니다.`,
+          en: `Narrate yesterday's routine with -았/었어요, share plans using -(으)ㄹ 거예요, and know when to omit the time particle 에.`,
+          es: `Narra experiencias pasadas con -았/었어요, expresa planes con -(으)ㄹ 거예요 y aprende cuándo omitir la partícula 에.`
+        },
+        grammar: `-았/었어요 · -(으)ㄹ 거예요 · 시간 명사 + 에 · -고 있다`
+      },
+      m5: {
+        badge: { ko: `5단원 · 초급~중급 전환 A2+`, en: `Module 5 · Bridge A2+`, es: `Módulo 5 · Puente A2+` },
+        title: { ko: `정중한 부탁, 충고, 불규칙 동사 자연스럽게 쓰기`, en: `Polite Requests, Advice & Irregular Verbs`, es: `Peticiones Corteses y Verbos Irregulares` },
+        desc: {
+          ko: `상대방에게 부드럽게 권유하거나 안내할 때 쓰는 '-(으)세요'와 함께 교실에서 가장 많이 헷갈리는 ㄷ·ㅂ·ㄹ 불규칙 활용을 입에 붙입니다.`,
+          en: `Make warm requests with -(으)세요 and master ㄷ, ㅂ, and ㄹ irregular verb shifts in real conversation.`,
+          es: `Haz peticiones amables con -(으)세요 y domina los verbos irregulares en ㄷ, ㅂ y ㄹ.`
+        },
+        grammar: `-(으)세요 · ㄷ/ㅂ/ㄹ 불규칙 · -지 마세요 · -아/어 보세요`
+      },
+      m6: {
+        badge: { ko: `6단원 · 중급 도약 B1`, en: `Module 6 · Intermediate B1`, es: `Módulo 6 · Intermedio B1` },
+        title: { ko: `이유·대조·가능성으로 긴 문장 매끄럽게 잇기`, en: `Connecting Ideas: Reasons, Contrast & Ability`, es: `Conectar Ideas: Causa, Contraste y Capacidad` },
+        desc: {
+          ko: `단문에서 벗어나 두 문장을 논리적으로 연결합니다. 특히 '-아/어서'와 '-(으)니까'의 사용 제약, '-지만'과 '-(으)는데'의 배경 설명 차이를 집중 훈련합니다.`,
+          en: `Move beyond short sentences by linking clauses with -아/어서, -(으)니까, -지만, -(으)는데, and -(으)ㄹ 수 있다/없다.`,
+          es: `Une cláusulas con fluidez usando -아/어서, -(으)니까, -지만, -(으)는데 y -(으)ㄹ 수 있다/없다.`
+        },
+        grammar: `-아/어서 vs -(으)니까 · -지만 vs -(으)는데 · -(으)ㄹ 수 있다/없다`
+      }
+    };
+
+    // 3. 114 Original Practical Korean Sentences (19 per module x 6 modules)
+    const SENTENCES = [
+      // MODULE 1 (19)
+      { id: `m1-01`, mod: `m1`, level: `A1`, ko: `안녕하세요, 저는 서울에서 일하는 디자이너예요.`, sound: `안녀하세요, 저는 서우레서 이라는 디자이너예요`, en: `Hello, I am a designer working in Seoul.`, es: `Hola, soy diseñador(a) y trabajo en Seúl.`, tip: { ko: `'디자이너' 끝에 받침이 없으므로 '이에요'가 아니라 '예요'를 붙입니다.`, en: `No batchim at the end of 디자이너, so attach 예요.`, es: `Sin consonante final en 디자이너, usa 예요.` } },
+      { id: `m1-02`, mod: `m1`, level: `A1`, ko: `제 이름은 마테오이고, 멕시코에서 왔어요.`, sound: `제 이르믄 마테오이고, 멕씨코에서 와써요`, en: `My name is Mateo, and I came from Mexico.`, es: `Me llamo Mateo y vine de México.`, tip: { ko: `두 문장을 '그리고'로 끊지 않고 '-이고'로 이어 주면 훨씬 자연스럽습니다.`, en: `Linking nouns with -이고 sounds smoother than repeating sentences.`, es: `Unir con -이고 suena más fluido que cortar la frase.` } },
+      { id: `m1-03`, mod: `m1`, level: `A1`, ko: `저는 한국어 선생님이 아니라 대학원생이에요.`, sound: `저는 한구거 선샘니미 아니라 대하권생이에요`, en: `I am not a Korean teacher; I am a graduate student.`, es: `No soy profesor de coreano, sino estudiante de posgrado.`, tip: { ko: `'아니다' 앞에는 항상 조사 '이/가'를 쓰고, '학생'은 받침이 있어 '이에요'가 됩니다.`, en: `Use 이/가 before 아니다, and 이에요 after 받침 in 학생.`, es: `Usa 이/가 antes de 아니다 y 이에요 tras consonante final.` } },
+      { id: `m1-04`, mod: `m1`, level: `A1`, ko: `저분은 우리 동네 도서관 사서세요.`, sound: `저부는 우리 동네 도서관 사서세요`, en: `That person over there is our neighborhood librarian.`, es: `Esa persona es la bibliotecaria de nuestro barrio.`, tip: { ko: `어른이나 존중할 분을 소개할 때는 '이에요/예요' 대신 '-(이)세요'를 씁니다.`, en: `Use -(이)세요 instead of 이에요/예요 when honoring someone.`, es: `Usa -(이)세요 para mostrar respeto hacia esa persona.` } },
+      { id: `m1-05`, mod: `m1`, level: `A1`, ko: `성함이 어떻게 되세요? 편하게 말씀해 주세요.`, sound: `성하미 어떠케 되세요? 편하게 말쓰매 주세요`, en: `May I ask your name? Please feel free to tell me.`, es: `¿Cómo se llama usted? Dígamelo con confianza.`, tip: { ko: `처음 만난 성인에게는 '이름이 뭐예요?'보다 '성함이 어떻게 되세요?'가 정중합니다.`, en: `성함이 어떻게 되세요? is much more polite for adults than 이름이 뭐예요?.`, es: `Para adultos, 성함이 어떻게 되세요? es mucho más cortés.` } },
+      { id: `m1-06`, mod: `m1`, level: `A1`, ko: `제 남동생은 부산에 살고, 여동생은 대전에 살아요.`, sound: `제 남동생은 부사네 살고, 여동생은 대저네 사라요`, en: `My younger brother lives in Busan, and my younger sister lives in Daejeon.`, es: `Mi hermano menor vive en Busan y mi hermana menor en Daejeon.`, tip: { ko: `두 대상을 비교·대조할 때는 조사 '은/는'을 짝지어 사용합니다.`, en: `Pair 은/는 on both nouns when contrasting two people.`, es: `Usa 은/는 en ambos sujetos al hacer contraste.` } },
+      { id: `m1-07`, mod: `m1`, level: `A1`, ko: `이 분은 같이 프로젝트하는 동료 유진 씨예요.`, sound: `이 부는 가치 프로젝트하는 동료 유진 씨예요`, en: `This is Yujin, my colleague working on the project together.`, es: `Ella es Yujin, mi compañera del proyecto.`, tip: { ko: `직장 동료의 이름 뒤에는 '님'이나 '씨'를 붙여 부르며, 성 없이 이름만 쓰지 않습니다.`, en: `Add 씨 or a title after a colleague's name in Korean.`, es: `Añade 씨 o un cargo después del nombre en el trabajo.` } },
+      { id: `m1-08`, mod: `m1`, level: `A1`, ko: `실례지만, 혹시 영어 강사님이세요?`, sound: `실례지만, 혹씨 영어 강사니미세요?`, en: `Excuse me, by any chance are you an English instructor?`, es: `Disculpe, ¿es usted por casualidad profesor de inglés?`, tip: { ko: `조심스럽게 질문할 때 '실례지만'과 '혹시'를 함께 두면 부담이 크게 줄어듭니다.`, en: `Combining 실례지만 + 혹시 softens direct personal questions.`, es: `Combinar 실례지만 y 혹시 suaviza la pregunta.` } },
+      { id: `m1-09`, mod: `m1`, level: `A1`, ko: `아니요, 저는 개발자가 아니에요. 번역가예요.`, sound: `아니요, 저는 개발짜가 아니에요. 버녁까예요`, en: `No, I am not a developer. I am a translator.`, es: `No, no soy desarrollador; soy traductor.`, tip: { ko: `부정 응답 뒤 바로 긍정 직업을 덧붙일 때 첫 문장은 '가 아니에요'를 씁니다.`, en: `Pair 가 아니에요 in the denial before stating your actual role.`, es: `Usa 가 아니에요 en la negación antes de aclarar tu profesión.` } },
+      { id: `m1-10`, mod: `m1`, level: `A1`, ko: `우리 반 친구들은 대부분 직장인이에요.`, sound: `우리 반 친구드른 대부분 직짱이니에요`, en: `Most of our classmates are office workers.`, es: `La mayoría de mis compañeros de clase son empleados.`, tip: { ko: `'우리'는 단수 소유격처럼 보이지만 한국어에서는 '내/나의'보다 소속감을 담아 자주 씁니다.`, en: `우리 ('our') is preferred over 나의 ('my') for groups and shared spaces.`, es: `En coreano se prefiere 우리 ('nuestro') para grupos y lugares compartidos.` } },
+      { id: `m1-11`, mod: `m1`, level: `A1`, ko: `여기가 바로 제가 매일 공부하는 스터디 카페예요.`, sound: `여기가 바로 제가 매일 공부하는 스터디 카페예요`, en: `Right here is the study café where I study every day.`, es: `Justo aquí es el café de estudio donde estudio cada día.`, tip: { ko: `장소를 가리키는 '여기' 자체에 받침이 없으므로 '예요'가 이어집니다.`, en: `여기 ends in a vowel, so pair it with 예요.`, es: `여기 termina en vocal, por eso lleva 예요.` } },
+      { id: `m1-12`, mod: `m1`, level: `A1`, ko: `날씨가 꽤 쌀쌀하네요. 감기 조심하세요.`, sound: `날씨가 꽤 쌀쌀하네요. 감기 조시마세요`, en: `The weather is quite chilly. Take care not to catch a cold.`, es: `Hace bastante fresco. Cuídate del resfriado.`, tip: { ko: `새로 느낀 날씨 감탄에는 '-네요' 어미를 쓰면 공감을 이끌기 좋습니다.`, en: `Use -네요 when reacting aloud to something you just noticed.`, es: `Usa -네요 al comentar algo que acabas de notar.` } },
+      { id: `m1-13`, mod: `m1`, level: `A1`, ko: `제 취미는 필름 카메라로 골목길 사진을 찍는 거예요.`, sound: `제 취미는 필름 카메라로 골목낄 사지늘 찍는 거예요`, en: `My hobby is taking alley photos with a film camera.`, es: `Mi pasatiempo es tomar fotos de callejones con cámara analógica.`, tip: { ko: `'사진을 찍다'를 명사로 바꿀 때는 '-는 것'을 붙여 '찍는 거예요'로 말합니다.`, en: `Turn a verb into a noun phrase using -는 것 + 이에요 (거예요).`, es: `Nominaliza el verbo con -는 것 + 이에요 (거예요).` } },
+      { id: `m1-14`, mod: `m1`, level: `A1`, ko: `처음 뵙겠습니다. 앞으로 잘 부탁드립니다.`, sound: `처음 뵙께씀니다. 아프로 잘 부탁뜨림니다`, en: `Nice to meet you for the first time. I look forward to working with you.`, es: `Mucho gusto en conocerle. Cuento con su apoyo.`, tip: { ko: `격식 있는 첫 만남에서는 '-습니다' 체인 '뵙겠습니다'를 쓰는 것이 표준 예의입니다.`, en: `Use formal -습니다 endings on your very first professional greeting.`, es: `En el primer encuentro formal usa la terminación -습니다.` } },
+      { id: `m1-15`, mod: `m1`, level: `A1`, ko: `이건 제 휴대폰이 아니라 언니 휴대폰이에요.`, sound: `이건 제 휴대포니 아니라 언니 휴대포니에요`, en: `This is not my phone; it is my older sister's phone.`, es: `Este no es mi teléfono, es el de mi hermana mayor.`, tip: { ko: `'이것은'은 구어체에서 '이건'으로 자연스럽게 줄여서 발음합니다.`, en: `이것은 naturally contracts to 이건 in everyday speech.`, es: `이것은 se contrae en 이건 al hablar.` } },
+      { id: `m1-16`, mod: `m1`, level: `A1`, ko: `고향이 어디세요? 바다가 가까운 곳인가요?`, sound: `고향이 어디세요? 바다가 가까운 고신가요?`, en: `Where is your hometown? Is it a place near the sea?`, es: `¿De dónde eres? ¿Es un lugar cerca del mar?`, tip: { ko: `확인하고 싶은 부드러운 질문에는 '-(으)ㄴ가요?' 어미를 활용하면 친근합니다.`, en: `-(으)ㄴ가요? softens yes/no questions compared to flat -이에요?.`, es: `-(으)ㄴ가요? suaviza preguntas cerradas.` } },
+      { id: `m1-17`, mod: `m1`, level: `A1`, ko: `네, 저는 부산 출신이라서 회를 정말 좋아해요.`, sound: `네, 저는 부산 출씨니라서 회를 정말 조아해요`, en: `Yes, since I am from Busan, I really love raw fish.`, es: `Sí, como soy de Busan me encanta el pescado crudo.`, tip: { ko: `명사 뒤에 이유를 붙일 때는 '-이라서'를 연결합니다. (학생이라서, 출신이라서)`, en: `Attach -(이)라서 after a noun to give a reason.`, es: `Añade -(이)라서 tras un sustantivo para dar una razón.` } },
+      { id: `m1-18`, mod: `m1`, level: `A1`, ko: `한국 생활이 벌써 육 개월째인데, 아직도 배울 게 많아요.`, sound: `한국 생화리 벌써 육 개월째인데, 아직또 배울 게 마나요`, en: `It is already my sixth month living in Korea, yet there is still much to learn.`, es: `Ya llevo seis meses viviendo en Corea y aún queda mucho por aprender.`, tip: { ko: `'개월' 앞에는 한자어 숫자(일, 이, 삼, 육)를 쓰고, '달' 앞에는 고유어(한 달, 두 달)를 씁니다.`, en: `Use Sino-Korean numbers with 개월, and native numbers with 달.`, es: `Usa números sino-coreanos con 개월 y puros con 달.` } },
+      { id: `m1-19`, mod: `m1`, level: `A1`, ko: `오늘 만나서 반가웠어요. 조심히 들어가세요.`, sound: `오늘 만나서 반가워써요. 조시미 드러가세요`, en: `It was nice meeting you today. Get home safely.`, es: `Fue un gusto verte hoy. Que llegues bien a casa.`, tip: { ko: `헤어질 때 '잘 가' 대신 '조심히 들어가세요'라고 인사하면 한국어다운 배려가 느껴집니다.`, en: `조심히 들어가세요 is the warm, idiomatic farewell when heading home.`, es: `조심히 들어가세요 es la despedida cálida habitual al volver a casa.` } },
+
+      // MODULE 2 (19)
+      { id: `m2-01`, mod: `m2`, level: `A1`, ko: `지하철역은 횡단보도 건너편 약국 옆에 있어요.`, sound: `지하철여근 횡단보도 건너편 약꾹 여페 이써요`, en: `The subway station is next to the pharmacy across the crosswalk.`, es: `La estación de metro está junto a la farmacia al otro lado del cruce.`, tip: { ko: `장소를 나타낼 때는 '큰 범위 → 작은 범위' 순서(건너편 → 약국 → 옆)로 말합니다.`, en: `Korean orders locations from broad to specific (across → pharmacy → next to).`, es: `El coreano ordena el espacio de lo general a lo específico.` } },
+      { id: `m2-02`, mod: `m2`, level: `A1`, ko: `책상 위에는 노트북이 있고, 의자 밑에는 가방이 있어요.`, sound: `책쌍 위에는 노트부기 있고, 의자 미테는 가방이 이써요`, en: `There is a laptop on the desk, and a bag under the chair.`, es: `Encima del escritorio hay un portátil y debajo de la silla hay una mochila.`, tip: { ko: `위치 명사(위, 아래, 밑, 앞, 뒤, 안) 뒤에 '에'를 붙여서 존재 장소를 가리킵니다.`, en: `Place 에 after position nouns (위, 밑, 앞) to mark where something sits.`, es: `Coloca 에 tras los sustantivos de posición para indicar ubicación.` } },
+      { id: `m2-03`, mod: `m2`, level: `A1`, ko: `우리 집 근처에는 밤늦게까지 여는 편의점이 두 곳 있어요.`, sound: `우리 집 근처에는 밤늦께까지 여는 펴니저미 두 고 디써요`, en: `Near my home, there are two convenience stores open late at night.`, es: `Cerca de mi casa hay dos tiendas abiertas hasta tarde.`, tip: { ko: `'두 곳', '세 개'처럼 고유어 수량 표현 앞에서는 '하나/둘/셋/넷'이 '한/두/세/네'로 줄어듭니다.`, en: `하나, 둘, 셋, 넷 shorten to 한, 두, 세, 네 right before counters.`, es: `하나, 둘, 셋, 넷 se acortan a 한, 두, 세, 네 ante clasificadores.` } },
+      { id: `m2-04`, mod: `m2`, level: `A1`, ko: `지금 몇 시 몇 분이에요? 벌써 세 시 사십오 분이에요.`, sound: `지금 몇 씨 몇 뿌니에요? 벌써 세 씨 사시보 부니에요`, en: `What time is it now? It is already 3:45.`, es: `¿Qué hora es? Ya son las 3:45.`, tip: { ko: `시각을 말할 때 '시'는 고유어(세 시), '분'은 한자어(사십오 분)로 읽어 섞이지 않게 주의합니다.`, en: `Hours use native Korean (세 시), while minutes use Sino-Korean (사십오 분).`, es: `Las horas usan números nativos y los minutos sino-coreanos.` } },
+      { id: `m2-05`, mod: `m2`, level: `A1`, ko: `여기에서 시청까지 버스로 이십 분쯤 걸려요.`, sound: `여기에서 시총까지 버쓰로 이십 뿐쯤 걸려요`, en: `From here to City Hall, it takes about 20 minutes by bus.`, es: `De aquí al Ayuntamiento se tarda unos 20 minutos en autobús.`, tip: { ko: `교통수단을 나타낼 때는 받침이 있으면 '-으로', 받침이 없거나 'ㄹ' 받침이면 '-로'를 씁니다. (버스로, 지하철로)`, en: `Use -(으)로 for transit; ㄹ-ending nouns like 지하철 take 로.`, es: `Usa -(으)로 para medios de transporte; tras ㄹ va 로.` } },
+      { id: `m2-06`, mod: `m2`, level: `A1`, ko: `빵집 안에 자리가 없어서 테라스에 앉았어요.`, sound: `빵찌 바네 자리가 업써서 테라쓰에 안자써요`, en: `There were no seats inside the bakery, so we sat on the terrace.`, es: `No había sitio dentro de la panadería, así que nos sentamos en la terraza.`, tip: { ko: `앉거나 서는 고정 위치에는 '에서'가 아니라 '에'를 씁니다. (의자에 앉아요 ○)`, en: `Static resting verbs like 앉다 take 에 rather than 에서.`, es: `Verbos estáticos como 앉다 llevan 에, no 에서.` } },
+      { id: `m2-07`, mod: `m2`, level: `A1`, ko: `도서관 삼 층 열람실에서 친구를 기다리고 있어요.`, sound: `도서관 삼 층 열람시레서 친구를 기다리고 이써요`, en: `I am waiting for my friend in the reading room on the 3rd floor of the library.`, es: `Estoy esperando a mi amigo en la sala de lectura del tercer piso.`, tip: { ko: `기다리기, 공부하기 같은 구체적 행동이 일어나는 장소에는 '에서'를 씁니다.`, en: `Active verbs happening at a place require 에서 instead of 에.`, es: `Las acciones activas en un lugar usan 에서 en vez de 에.` } },
+      { id: `m2-08`, mod: `m2`, level: `A1`, ko: `따뜻한 아메리카노 두 잔하고 치즈 케이크 한 조각 주세요.`, sound: `따뜨탄 아메리카노 두 자나고 치즈 케이크 한 조각 쭈세요`, en: `Two hot Americanos and one slice of cheesecake, please.`, es: `Dos americanos calientes y una porción de tarta de queso, por favor.`, tip: { ko: `음료는 '잔', 케이크 조각은 '조각'이나 '개'로 세며, 구어에서는 '-하고'로 자연스럽게 잇습니다.`, en: `Count drinks with 잔 and cake with 조각; -하고 links nouns conversationally.`, es: `Cuenta bebidas con 잔 y porciones con 조각.` } },
+      { id: `m2-09`, mod: `m2`, level: `A1`, ko: `이 사과는 네 개에 육천 원이에요.`, sound: `이 사과는 네 개에 육천 워이에요`, en: `These apples are 6,000 won for four.`, es: `Estas manzanas cuestan 6.000 wones por cuatro unidades.`, tip: { ko: `단위 기준 가격을 말할 때는 수량 뒤에 '에'를 붙입니다. (한 병에 천 원)`, en: `Attach 에 after the quantity unit when quoting unit prices.`, es: `Añade 에 tras la cantidad para indicar el precio por unidad.` } },
+      { id: `m2-10`, mod: `m2`, level: `A1`, ko: `엘리베이터가 고장 나서 계단으로 올라갔어요.`, sound: `엘리베이터가 고장 나서 계다느로 올라가써요`, en: `The elevator broke down, so I went up by the stairs.`, es: `El ascensor se estropeó, así que subí por las escaleras.`, tip: { ko: `'고장 나다'는 '고장'과 '나다'를 띄어 쓰며, 과거 이유를 말할 때도 '-아/어서' 앞 어간에는 '-았/었-'을 쓰지 않습니다.`, en: `Never put past tense -았/었- right before -아/어서 (고장 났어서 ✕).`, es: `Nunca pongas pasado -았/었- justo antes de -아/어서.` } },
+      { id: `m2-11`, mod: `m2`, level: `A1`, ko: `우체국 앞 사거리에서 오른쪽으로 도세요.`, sound: `우체국 압 싸거리에서 오른쪼그로 도세요`, en: `Turn right at the intersection in front of the post office.`, es: `Gira a la derecha en el cruce frente a la oficina de correos.`, tip: { ko: `'돌다'처럼 방향을 바꾸는 동사에는 이동 경로 '-(으)로'가 어울립니다.`, en: `Directional turns take -(으)로 (오른쪽으로, 왼쪽으로).`, es: `Los giros llevan -(으)로 (오른쪽으로, 왼쪽으로).` } },
+      { id: `m2-12`, mod: `m2`, level: `A1`, ko: `냉장고 안에 우유가 하나도 안 남았네요.`, sound: `냉장고 아네 우유가 하나도 안 나만네요`, en: `There is not a single bit of milk left inside the fridge.`, es: `No queda nada de leche dentro de la nevera.`, tip: { ko: `'하나도'는 반드시 뒤에 부정어('안', '못', '없다')와 짝을 이뤄 '전혀(not at all)'의 뜻을 만듭니다.`, en: `하나도 always pairs with a negative verb to mean 'not even one / none at all'.`, es: `하나도 siempre se combina con una negación para decir 'nada en absoluto'.` } },
+      { id: `m2-13`, mod: `m2`, level: `A1`, ko: `교실 문 뒤에 우산 세 개가 세워져 있어요.`, sound: `교실 문 뒤에 우산 세 개가 세워져 이써요`, en: `Three umbrellas are standing behind the classroom door.`, es: `Detrás de la puerta del aula hay tres paraguas apoyados.`, tip: { ko: `사물이 놓여 있는 상태를 묘사할 때는 '세워져 있다', '놓여 있다' 같은 상태 표현이 정확합니다.`, en: `-아/어 있다 describes a resulting physical state that remains.`, es: `-아/어 있다 describe el estado resultante en que permanece un objeto.` } },
+      { id: `m2-14`, mod: `m2`, level: `A1`, ko: `박물관 입장권은 성인 한 명에 오천 원입니다.`, sound: `방물관 입짱꿔는 성인 한 명에 오천 워님니다`, en: `Museum admission is 5,000 won per adult.`, es: `La entrada al museo cuesta 5.000 wones por adulto.`, tip: { ko: `'박물관'의 'ㄱ'은 뒤의 'ㅁ'을 만나 [방물관]으로 비음화되어 부드럽게 소리 납니다.`, en: `The ㄱ before ㅁ in 박물관 softens to an 'ng' sound: [방물관].`, es: `La ㄱ ante ㅁ en 박물관 se nasaliza a [방물관].` } },
+      { id: `m2-15`, mod: `m2`, level: `A1`, ko: `이 버스 정류장은 학교 정문 바로 앞이에요.`, sound: `이 버쓰 정류장은 학꾜 정문 바로 아피에요`, en: `This bus stop is right in front of the school main gate.`, es: `Esta parada está justo frente a la puerta principal de la escuela.`, tip: { ko: `위치 명사 '앞'이 문장 끝에 서면 '앞에 있어요'뿐 아니라 '앞이에요'로도 간결하게 말합니다.`, en: `Ending with 앞이에요 is a concise way to say 'is right in front'.`, es: `Terminar con 앞이에요 es una forma concisa de ubicar algo.` } },
+      { id: `m2-16`, mod: `m2`, level: `A1`, ko: `사무실 전화번호 뒷자리가 몇 번이에요?`, sound: `사모실 저나번호 뒤짜리가 몇 뻐이에요?`, en: `What are the last digits of the office phone number?`, es: `¿Cuáles son los últimos dígitos del teléfono de la oficina?`, tip: { ko: `전화번호나 버스 번호를 물을 때는 '무엇'이 아니라 '몇 번'을 사용합니다.`, en: `Ask for phone, room, or bus numbers with 몇 번, not 무엇.`, es: `Para pedir números de teléfono o autobús pregunta con 몇 번.` } },
+      { id: `m2-17`, mod: `m2`, level: `A1`, ko: `제 노트북 충전기가 가방 속에 있는지 확인해 볼게요.`, sound: `제 노트북 충전기가 가방 소게 있는지 화기내 볼게요`, en: `I will check whether my laptop charger is inside my bag.`, es: `Voy a comprobar si mi cargador está dentro de la mochila.`, tip: { ko: `추측이나 확인을 물을 때 동사·형용사 뒤에 '-는지'를 붙여 간접 의문을 만듭니다.`, en: `-는지 embeds a yes/no question ('whether...') smoothly inside a sentence.`, es: `-는지 inserta una pregunta indirecta ('si...') dentro de la oración.` } },
+      { id: `m2-18`, mod: `m2`, level: `A1`, ko: `집에서 회사까지 걸어서 딱 십오 분 걸려요.`, sound: `지베서 회사까지 거러서 딱 시보 분 걸려요`, en: `It takes exactly 15 minutes on foot from home to work.`, es: `Se tarda exactamente 15 minutos a pie de casa al trabajo.`, tip: { ko: `'걷다'는 모음 앞에서 'ㄷ'이 'ㄹ'로 바뀌어 '걸어서'가 됩니다. (걷어서 ✕)`, en: `걷다 ('walk') is a ㄷ-irregular verb: 걷다 → 걸어서.`, es: `걷다 ('caminar') es irregular en ㄷ: cambia a 걸어서.` } },
+      { id: `m2-19`, mod: `m2`, level: `A1`, ko: `주말에는 한강 공원에 사람이 정말 많아요.`, sound: `주마레는 한강 공워네 사라미 정말 마나요`, en: `On weekends, there are really many people at Hangang Park.`, es: `Los fines de semana hay muchísima gente en el parque del río Han.`, tip: { ko: `'많다'의 'ㅎ'은 뒤의 '아' 앞에서 소리가 사라지고 'ㄴ'이 연음되어 [마나요]로 발음됩니다.`, en: `The silent ㅎ in 많아요 disappears, letting ㄴ link smoothly: [마나요].`, es: `La ㅎ de 많아요 enmudece y se pronuncia [마나요].` } },
+
+      // MODULE 3 (19)
+      { id: `m3-01`, mod: `m3`, level: `A2`, ko: `저는 매운 음식을 잘 못 먹지만, 김치찌개는 조금 먹어요.`, sound: `저는 매운 음시글 잘 몬 먹찌만, 김치찌개는 조금 머거요`, en: `I cannot eat spicy food very well, but I eat a little kimchi stew.`, es: `No tolero bien la comida picante, pero como un poco de estofado de kimchi.`, tip: { ko: `싫어서 안 먹는 것은 '안 먹어요', 맵거나 알레르기 때문에 능력이 안 될 때는 '못 먹어요'를 씁니다.`, en: `Use 안 for personal choice and 못 for inability or spice tolerance.`, es: `Usa 안 para elección personal y 못 para incapacidad.` } },
+      { id: `m3-02`, mod: `m3`, level: `A2`, ko: `아침에는 밥 대신 토스트하고 달걀을 자주 먹어요.`, sound: `아치메는 밥 대신 토쓰트하고 달갸를 자주 머거요`, en: `In the morning, I often eat toast and eggs instead of rice.`, es: `Por la mañana suelo comer tostadas y huevos en lugar de arroz.`, tip: { ko: `'대신(instead of)'은 명사 바로 뒤에 붙여 '밥 대신', '커피 대신'처럼 씁니다.`, en: `Attach 대신 directly after the noun you are replacing.`, es: `Coloca 대신 justo detrás del sustantivo que sustituyes.` } },
+      { id: `m3-03`, mod: `m3`, level: `A2`, ko: `오늘은 늦게까지 회의가 있어서 야식을 안 시킬 거예요.`, sound: `오느른 늦께까지 회의가 이써서 야시글 안 시킬 거예요`, en: `I have a meeting late today, so I will not order a late-night snack.`, es: `Hoy tengo reunión hasta tarde, así que no pediré cena nocturna.`, tip: { ko: `부정 부사 '안'은 '시켜요' 같은 '하다' 동사에서도 '시키다' 바로 앞에 놓이거나 '시기를 안 해요'로 씁니다.`, en: `For N+하다 verbs, place 안 right before 하다 (공부 안 해요); for single verbs like 시키다, place 안 before the verb.`, es: `En verbos compuestos con 하다, 안 va justo antes de 하다.` } },
+      { id: `m3-04`, mod: `m3`, level: `A2`, ko: `점심 먹고 나서 잠깐 산책하고 싶은데, 같이 가실래요?`, sound: `점심 먹꼬 나서 잠깐 산채카고 시픈데, 가치 가실래요?`, en: `After lunch I want to take a short walk; would you like to go together?`, es: `Después de almorzar quiero dar un paseo corto; ¿te gustaría ir conmigo?`, tip: { ko: `상대방의 의향을 가볍게 물을 때는 '-(으)ㄹ래요?'가 정중하면서도 친근합니다.`, en: `-(으)ㄹ래요? is a warm, friendly way to invite someone to join you.`, es: `-(으)ㄹ래요? es una forma amable y cercana de invitar.` } },
+      { id: `m3-05`, mod: `m3`, level: `A2`, ko: `아이스티에 얼음은 조금만 넣어 주세요.`, sound: `아이쓰티에 어르믄 조그만 너어 주세요`, en: `Please put just a little ice in the iced tea.`, es: `Por favor, pon solo un poco de hielo en el té helado.`, tip: { ko: `'넣다'의 'ㅎ'은 모음 앞에서 탈락해 [너어]로 소리 나며, '놓다(put down)'와 구분해야 합니다.`, en: `넣다 ('put in') drops ㅎ in speech [너어]; don't confuse it with 놓다 ('place on').`, es: `넣다 ('meter') pierde la ㅎ al pronunciar [너어]; no confundir con 놓다 ('colocar').` } },
+      { id: `m3-06`, mod: `m3`, level: `A2`, ko: `퇴근한 뒤에 헬스장에서 사십 분 동안 운동해요.`, sound: `퇴그난 뒤에 헬쓰장에서 사십 뿐 동안 운동해요`, en: `After leaving work, I work out at the gym for 40 minutes.`, es: `Después de salir del trabajo hago ejercicio 40 minutos en el gimnasio.`, tip: { ko: `행동이 지속된 시간에는 '동안'을 씁니다. (삼십 분 동안, 두 시간 동안)`, en: `Use 동안 after a duration phrase to show how long an activity lasts.`, es: `Usa 동안 tras una duración para expresar cuánto dura la acción.` } },
+      { id: `m3-07`, mod: `m3`, level: `A2`, ko: `단 음식보다는 담백하고 따뜻한 국물 요리를 더 좋아해요.`, sound: `단 음식뽀다는 담배카고 따뜨탄 궁물 요리를 더 조아해요`, en: `Rather than sweet food, I prefer plain, warm soup dishes.`, es: `Más que la comida dulce, prefiero los platos calientes de caldo suave.`, tip: { ko: `'단(sweet)'은 '달다'에서 'ㄹ'이 탈락해 명사를 꾸미는 형용사 형태입니다.`, en: `달다 ('sweet') drops ㄹ before nouns to become 단 (단 음식).`, es: `달다 ('dulce') pierde la ㄹ ante sustantivos: 단 음식.` } },
+      { id: `m3-08`, mod: `m3`, level: `A2`, ko: `오늘 저녁에는 집에 가서 밀린 빨래를 해야 돼요.`, sound: `오늘 저녀게는 지베 가서 밀린 빨래를 해야 돼요`, en: `Tonight I have to go home and do the laundry that piled up.`, es: `Esta noche tengo que ir a casa y lavar la ropa acumulada.`, tip: { ko: `의무 표현 '-아/어야 되다'에서 '돼요'는 '되어요'의 줄임말이므로 '되요'라고 쓰지 않도록 주의합니다.`, en: `Always spell the contracted ending as 돼요 (from 되어), never 되요.`, es: `Escribe siempre 돼요 (contracción de 되어), nunca 되요.` } },
+      { id: `m3-09`, mod: `m3`, level: `A2`, ko: `카페인에 약해서 오후 네 시 이후에는 디카페인만 마셔요.`, sound: `카페이네 야캐서 오후 네 시 이후에는 디카페인만 마셔요`, en: `I am sensitive to caffeine, so after 4 p.m. I only drink decaf.`, es: `Soy sensible a la cafeína, así que después de las 4 solo tomo descafeinado.`, tip: { ko: `제한을 뜻하는 보조사 '만(only)'은 다른 조사 '을/를' 자리에 바로 들어가 쓸 수 있습니다.`, en: `The particle 만 ('only') replaces 을/를 or 이/가 cleanly.`, es: `La partícula 만 ('solo') puede sustituir directamente a 을/를.` } },
+      { id: `m3-10`, mod: `m3`, level: `A2`, ko: `이 셔츠는 색깔이 예쁜데 저한테는 좀 큰 것 같아요.`, sound: `이 셔츠는 색까리 예쁜데 저한태는 좀 큰 것 가타요`, en: `This shirt has a pretty color, but it seems a bit big for me.`, es: `Esta camisa tiene un color bonito, pero me queda un poco grande.`, tip: { ko: `추측이나 완곡한 의견 표현 '-(으)ㄴ 것 같다'를 쓰면 거절이나 불만도 부드럽게 전달됩니다.`, en: `-(으)ㄴ 것 같다 softens opinions and polite refusals in shops.`, es: `-(으)ㄴ 것 같다 suaviza opiniones y rechazos corteses.` } },
+      { id: `m3-11`, mod: `m3`, level: `A2`, ko: `요즘 한국어 팟캐스트를 들으면서 출근해요.`, sound: `요즘 한구거 팟캐쓰트를 드르면서 출그내요`, en: `These days I commute while listening to a Korean podcast.`, es: `Últimamente voy al trabajo escuchando un pódcast en coreano.`, tip: { ko: `동시 동작 '-(으)면서'는 앞뒤 절의 주어가 반드시 같은 사람이어야 합니다.`, en: `Both clauses joined by -(으)면서 ('while') must share the same subject.`, es: `Las dos acciones unidas por -(으)면서 deben tener el mismo sujeto.` } },
+      { id: `m3-12`, mod: `m3`, level: `A2`, ko: `가게 문을 몇 시에 닫아요? 아홉 시까지 영업해요.`, sound: `가게 무늘 몇 씨에 다다요? 아홉 씨까지 영엎패요`, en: `What time do you close the shop? We are open until 9 o'clock.`, es: `¿A qué hora cierran la tienda? Abrimos hasta las nueve.`, tip: { ko: `'닫다(close)'는 '걷다'와 달리 규칙 동사이므로 '달아요'가 아니라 '닫아요'로 활용합니다.`, en: `Unlike 걷다, 닫다 ('close') is regular: 닫다 → 닫아요.`, es: `A diferencia de 걷다, 닫다 ('cerrar') es regular: 닫아요.` } },
+      { id: `m3-13`, mod: `m3`, level: `A2`, ko: `고수가 들어간 음식은 못 먹으니까 고수는 빼 주세요.`, sound: `고수가 드러간 음시근 몬 머그니까 고수는 빼 주세요`, en: `I cannot eat dishes with cilantro, so please leave out the cilantro.`, es: `No puedo comer cilantro, así que por favor quítelo.`, tip: { ko: `식당에서 특정 재료를 빼 달라고 요청할 때 'N 빼 주세요'는 가장 실용적인 생존 표현입니다.`, en: `N 빼 주세요 ('please leave out N') is essential for dietary preferences.`, es: `N 빼 주세요 ('sin N, por favor') es clave en restaurantes.` } },
+      { id: `m3-14`, mod: `m3`, level: `A2`, ko: `비빔밥은 채소가 많이 들어가서 속도 편하고 든든해요.`, sound: `비빔빠븐 채소가 마니 드러가서 속또 편하고 든드내요`, en: `Bibimbap has lots of vegetables, so it is easy on the stomach and filling.`, es: `El bibimbap lleva muchas verduras, así que sienta bien y llena.`, tip: { ko: `'속이 편하다'는 소화가 잘되고 부담이 없다는 뜻의 관용적 일상 표현입니다.`, en: `속이 편하다 means a meal feels light and gentle on the stomach.`, es: `속이 편하다 expresa que una comida cae ligera al estómago.` } },
+      { id: `m3-15`, mod: `m3`, level: `A2`, ko: `저녁에는 주로 집에서 직접 요리를 해 먹어요.`, sound: `저녀게는 주로 지베서 직쩝 요리를 해 먹어요`, en: `In the evening, I mainly cook and eat at home myself.`, es: `Por la noche suelo cocinar yo mismo en casa.`, tip: { ko: `'-아/어 먹다'를 붙이면 음식을 만들어 먹는 행위의 완결감이 살아납니다. (해 먹다, 사 먹다)`, en: `V-아/어 먹다 adds nuance about preparing or buying food to eat.`, es: `V-아/어 먹다 matiza cómo se prepara o compra la comida para comer.` } },
+      { id: `m3-16`, mod: `m3`, level: `A2`, ko: `배달 앱으로 시키면 이십 분 만에 따뜻하게 도착해요.`, sound: `배달 애브로 시키면 이십 뿐 마네 따뜨타게 도착해요`, en: `If you order via a delivery app, it arrives warm in just 20 minutes.`, es: `Si pides por la app, llega caliente en apenas 20 minutos.`, tip: { ko: `예상보다 빠르거나 짧은 소요 시간을 강조할 때는 '동안' 대신 '만에'를 씁니다.`, en: `Use 만에 after a time span to emphasize how quickly something happened.`, es: `Usa 만에 tras un lapso para destacar lo rápido que ocurrió.` } },
+      { id: `m3-17`, mod: `m3`, level: `A2`, ko: `우리 강아지는 산책할 때마다 신나서 꼬리를 흔들어요.`, sound: `우리 강아지는 산채칼 때마다 신나서 꼬리를 흔드러요`, en: `Whenever we go for a walk, our puppy gets excited and wags its tail.`, es: `Cada vez que salimos a pasear, nuestro perro se emociona y mueve la cola.`, tip: { ko: `반복되는 조건을 뜻하는 '-(으)ㄹ 때마다(whenever)'로 습관이나 행동을 이어 줍니다.`, en: `-(으)ㄹ 때마다 expresses 'every time / whenever' an action repeats.`, es: `-(으)ㄹ 때마다 significa 'cada vez que' se repite una acción.` } },
+      { id: `m3-18`, mod: `m3`, level: `A2`, ko: `지금 잠깐 시간 괜찮으시면 커피 한잔하실래요?`, sound: `지금 잠깐 시간 괜차느시면 커피 한자나실래요?`, en: `If you have a moment right now, would you like a cup of coffee?`, es: `Si tienes un momento ahora, ¿te apetece tomar un café?`, tip: { ko: `'한 잔(one cup)'과 달리 '한잔하다(grab a drink/coffee)'처럼 동사로 쓸 때는 붙여 씁니다.`, en: `한 잔 (one cup) has a space, whereas the verb 한잔하다 ('grab a cup') is one word.`, es: `한 잔 ('una taza') lleva espacio, pero el verbo 한잔하다 va unido.` } },
+      { id: `m3-19`, mod: `m3`, level: `A2`, ko: `오늘은 기분이 좋아서 집에 걸어가고 싶어요.`, sound: `오느른 기부니 조아서 지베 거러가고 시퍼요`, en: `I am in a good mood today, so I want to walk home.`, es: `Hoy estoy de buen humor, así que quiero volver caminando a casa.`, tip: { ko: `1인칭의 희망은 '-고 싶다'로 말하고, 친구 등 3인칭의 희망은 '-고 싶어하다'로 구분합니다.`, en: `Use -고 싶다 for your own wishes, and -고 싶어하다 for a third person's wishes.`, es: `Usa -고 싶다 para tus deseos y -고 싶어하다 para terceras personas.` } },
+
+      // MODULE 4 (19)
+      { id: `m4-01`, mod: `m4`, level: `A2`, ko: `어제 공원에서 친구하고 두 시간 동안 자전거를 탔어요.`, sound: `어제 공워네서 친구하고 두 시간 동안 자전거를 타써요`, en: `Yesterday I rode a bicycle with my friend for two hours at the park.`, es: `Ayer monté en bicicleta con mi amigo durante dos horas en el parque.`, tip: { ko: `'어제, 오늘, 내일, 지금' 같은 지시적 시간 명사 뒤에는 조사 '에'를 붙이지 않습니다.`, en: `Never attach 에 to 어제, 오늘, 내일, or 지금 (어제에 ✕).`, es: `Nunca añadas 에 a 어제, 오늘, 내일 o 지금.` } },
+      { id: `m4-02`, mod: `m4`, level: `A2`, ko: `지난주 금요일에 한국어 말하기 시험을 봤어요.`, sound: `지난주 그묘이레 한구거 마라기 시허믈 봐써요`, en: `Last Friday, I took a Korean speaking exam.`, es: `El viernes pasado hice un examen oral de coreano.`, tip: { ko: `요일(월~일)이나 달(다음 달) 뒤에는 반드시 시간 조사 '에'를 붙입니다. (금요일에 ○)`, en: `Days of the week and specific dates always take the particle 에.`, es: `Los días de la semana y fechas sí llevan la partícula 에.` } },
+      { id: `m4-03`, mod: `m4`, level: `A2`, ko: `이번 주말에는 집에서 조용히 밀린 드라마를 볼 거예요.`, sound: `이번 주마레는 지베서 조용히 밀린 드라마를 볼 거예요`, en: `This weekend I am going to quietly watch dramas I missed at home.`, es: `Este fin de semana veré tranquilo en casa las series atrasadas.`, tip: { ko: `계획을 말할 때 '-(으)ㄹ 거예요'는 1인칭·2인칭·3인칭 모두에 자연스럽게 쓰입니다.`, en: `-(으)ㄹ 거예요 works for planned futures across all persons.`, es: `-(으)ㄹ 거예요 sirve para planes futuros en todas las personas.` } },
+      { id: `m4-04`, mod: `m4`, level: `A2`, ko: `일기예보를 보니까 내일 오후부터 눈이 많이 올 거래요.`, sound: `일기예보를 보니까 내일 오후부터 누니 마니 올 거래요`, en: `Looking at the forecast, they say it will snow a lot starting tomorrow afternoon.`, es: `Según el pronóstico, dicen que nevará mucho desde mañana por la tarde.`, tip: { ko: `남에게 들은 미래 예보를 전할 때는 '-ㄹ 거예요'가 '-ㄹ 거래요'로 바뀝니다.`, en: `Use -(으)ㄹ 거래요 when relaying a forecast or rumor you heard.`, es: `Usa -(으)ㄹ 거래요 para transmitir un pronóstico que escuchaste.` } },
+      { id: `m4-05`, mod: `m4`, level: `A2`, ko: `작년 가을에 경주에 갔을 때 단풍이 정말 아름다웠어요.`, sound: `장년 가으레 경주에 가쓸 때 단풍이 정말 아름다워써요`, en: `When I went to Gyeongju last autumn, the fall foliage was truly beautiful.`, es: `Cuando fui a Gyeongju el otoño pasado, el follaje era precioso.`, tip: { ko: `과거의 특정 시점을 회상할 때는 '-았/었을 때(when I did)' 형태로 시제를 맞춥니다.`, en: `Include past tense inside -았/었을 때 when recalling a finished trip.`, es: `Incluye el pasado en -았/었을 때 al recordar un viaje terminado.` } },
+      { id: `m4-06`, mod: `m4`, level: `A2`, ko: `아침부터 비가 오더니 지금은 하늘이 맑게 갰어요.`, sound: `아침부터 비가 오더니 지그믄 하느리 말께 깨써요`, en: `It had been raining since morning, and now the sky has cleared up.`, es: `Llovió desde la mañana y ahora el cielo se ha despejado.`, tip: { ko: `직접 본 앞 상황과 대비되는 현재 결과는 '-더니'로 생생하게 이어 줍니다.`, en: `-더니 links a past observation you witnessed to a contrasting result now.`, es: `-더니 enlaza algo que observaste antes con un cambio actual.` } },
+      { id: `m4-07`, mod: `m4`, level: `A2`, ko: `방금 전까지 여기서 책을 읽고 있었어요.`, sound: `방금 전까지 여기서 채글 일꼬 이써써요`, en: `Until just a moment ago, I was reading a book right here.`, es: `Hasta hace un momento estaba leyendo un libro aquí mismo.`, tip: { ko: `과거 진행형은 '-고 있었다'(-고 있었어요)로 표현합니다.`, en: `Combine -고 있다 with past tense -었- (-고 있었어요) for past progressive.`, es: `Combina -고 있다 con pasado (-고 있었어요) para acciones en progreso.` } },
+      { id: `m4-08`, mod: `m4`, level: `A2`, ko: `오랜만에 고향 친구를 만나서 시간 가는 줄 몰랐어요.`, sound: `오랜마네 고향 친구를 만나서 시간 가는 줄 몰라써요`, en: `Meeting a hometown friend after a long time, I lost track of time.`, es: `Al reencontrarme con un amigo de mi ciudad perdí la noción del tiempo.`, tip: { ko: `'시간 가는 줄 모르다'는 대화가 너무 즐거워 시간이 금방 지나갔다는 관용 표현입니다.`, en: `시간 가는 줄 모르다 is a natural idiom meaning 'time flew by'.`, es: `시간 가는 줄 모르다 es una expresión idiomática para 'el tiempo voló'.` } },
+      { id: `m4-09`, mod: `m4`, level: `A2`, ko: `다음 달부터는 수영을 새로 배워 볼 생각이에요.`, sound: `다음 달부터는 수영을 새로 배워 볼 생가기에요`, en: `Starting next month, I am thinking of trying to learn swimming.`, es: `Desde el mes que viene pienso empezar a aprender natación.`, tip: { ko: `확정된 약속보다 마음속 계획을 부드럽게 말할 때는 '-(으)ㄹ 생각이에요'가 좋습니다.`, en: `-(으)ㄹ 생각이에요 expresses an intention you are considering.`, es: `-(으)ㄹ 생각이에요 expresa una intención que estás considerando.` } },
+      { id: `m4-10`, mod: `m4`, level: `A2`, ko: `사진이 어둡게 나와서 한 장 더 찍었어요.`, sound: `사지니 어둡께 나와서 한 장 더 찌거써요`, en: `The photo came out dark, so I took one more.`, es: `La foto salió oscura, así que saqué otra más.`, tip: { ko: `사진·종이·영상 등을 셀 때는 분류사 '장'을 사용합니다.`, en: `Count photos, tickets, and sheets of paper with 장.`, es: `Cuenta fotos, entradas y hojas con el clasificador 장.` } },
+      { id: `m4-11`, mod: `m4`, level: `A2`, ko: `어제 밤에 바람이 너무 세게 불어서 창문이 흔들렸어요.`, sound: `어제 바메 바라미 너무 세게 부러서 창무니 흔들려써요`, en: `Last night the wind blew so strongly that the window shook.`, es: `Anoche el viento sopló tan fuerte que tembló la ventana.`, tip: { ko: `'세다(strong)'를 부사로 쓸 때는 '-게'를 붙여 '세게'로 말하며, [쎄게]처럼 된소리로 발음하기도 합니다.`, en: `Turn descriptive verbs into adverbs with -게 (세다 → 세게).`, es: `Convierte adjetivos en adverbios añadiendo -게 (세다 → 세게).` } },
+      { id: `m4-12`, mod: `m4`, level: `A2`, ko: `전시회를 다 보고 나서 근처 찻집에서 차를 마셨어요.`, sound: `전시회를 다 보고 나서 근처 차찌베서 차를 마셔써요`, en: `After finishing the exhibition, we drank tea at a nearby teahouse.`, es: `Después de ver toda la exposición tomamos té en una tetería cercana.`, tip: { ko: `선행 동작이 완전히 끝난 뒤 다음 동작을 할 때는 '-고 나서'를 씁니다.`, en: `-고 나서 emphasizes completing action A before starting action B.`, es: `-고 나서 destaca terminar la acción A antes de empezar la B.` } },
+      { id: `m4-13`, mod: `m4`, level: `A2`, ko: `휴가 때 제주도에 가서 바닷가를 천천히 걸었어요.`, sound: `휴가 때 제주도에 가서 바닷까를 천처니 거러써요`, en: `During vacation, I went to Jeju Island and walked slowly along the beach.`, es: `En vacaciones fui a Jeju y caminé despacio por la playa.`, tip: { ko: `명사 뒤에 기간·시기를 나타낼 때는 '휴가 때', '방학 때', '점심때'처럼 씁니다.`, en: `Attach 때 directly to event nouns to mean 'during / at the time of'.`, es: `Une 때 a sustantivos como 휴가 o 방학 para indicar 'durante'.` } },
+      { id: `m4-14`, mod: `m4`, level: `A2`, ko: `아직 방을 안 치워서 지금 좀 어수선해요.`, sound: `아직 방을 안 치워서 지금 좀 어수서내요`, en: `I haven't cleaned my room yet, so it is a bit messy right now.`, es: `Todavía no ordené mi habitación, así que está algo desordenada.`, tip: { ko: `'아직 안 + 과거'(-았/었-)는 '아직 하지 않았다'는 완료 부정으로 자주 씁니다.`, en: `아직 안 + past tense expresses 'haven't done X yet'.`, es: `아직 안 + pasado expresa 'todavía no he hecho X'.` } },
+      { id: `m4-15`, mod: `m4`, level: `A2`, ko: `내일은 오늘보다 기온이 오를 거라고 해요.`, sound: `내이른 오늘보다 기오니 오를 거라고 해요`, en: `They say the temperature will rise tomorrow compared to today.`, es: `Dicen que mañana subirá la temperatura respecto a hoy.`, tip: { ko: `'오르다(rise)'는 '르' 불규칙 동사이지만 '-(으)ㄹ 거라고' 앞에서는 어간 형태 그대로 '오를'이 됩니다.`, en: `르-irregular verbs only double ㄹ before -아/어 (올라요); before -ㄹ they stay 오를.`, es: `Los irregulares en 르 solo duplican ㄹ ante -아/어; ante -ㄹ quedan 오를.` } },
+      { id: `m4-16`, mod: `m4`, level: `A2`, ko: `할아버지께서 낚시를 정말 좋아하셔서 주말마다 강에 가세요.`, sound: `하라버지께서 낙씨를 정말 조아하셔서 주말마다 강에 가세요`, en: `My grandfather really loves fishing, so he goes to the river every weekend.`, es: `A mi abuelo le encanta pescar, así que va al río cada fin de semana.`, tip: { ko: `웃어른이 주어일 때는 '이/가' 대신 '께서', 동사에는 높임 선어말어미 '-(으)시-'를 넣습니다.`, en: `Honor elders with subject marker 께서 and verb infix -(으)시-.`, es: `Honra a los mayores con la partícula 께서 y el infijo -(으)시-.` } },
+      { id: `m4-17`, mod: `m4`, level: `A2`, ko: `감기에 걸려서 지난 토요일 모임에 못 갔어요.`, sound: `감기에 걸려서 지난 토요일 모이메 못 까써요`, en: `I caught a cold, so I could not go to last Saturday's gathering.`, es: `Me resfrié y no pude ir a la reunión del sábado pasado.`, tip: { ko: `'감기에 걸리다'처럼 질병이나 감정에 놓일 때는 동사 '걸리다'와 조사 '에'를 함께 씁니다.`, en: `In Korean, you 'catch' a cold using the fixed collocation 감기에 걸리다.`, es: `En coreano se dice literalmente 'quedar atrapado en un resfriado': 감기에 걸리다.` } },
+      { id: `m4-18`, mod: `m4`, level: `A2`, ko: `우산을 안 가져왔는데 다행히 비가 그쳤어요.`, sound: `우사늘 안 가져완는데 다행히 비가 그쳐써요`, en: `I didn't bring an umbrella, and fortunately the rain stopped.`, es: `No traje paraguas y por suerte dejó de llover.`, tip: { ko: `'그치다'는 비나 눈, 눈물 등이 멈출 때 쓰는 전용 동사입니다. (비가 멈췄어요보다 자연스러움)`, en: `그치다 is the natural verb specifically for rain, snow, or tears stopping.`, es: `그치다 es el verbo natural cuando deja de llover o nevar.` } },
+      { id: `m4-19`, mod: `m4`, level: `A2`, ko: `방학 동안 한국 전역을 기차로 여행하고 싶어요.`, sound: `방학 동안 한국 저녀글 기차로 여행하고 시퍼요`, en: `During vacation, I want to travel all across Korea by train.`, es: `Durante las vacaciones quiero viajar por toda Corea en tren.`, tip: { ko: `'여행하다'의 목적어 자리에 여행할 장소를 넣을 때는 '한국에 여행하다'보다 '한국을 여행하다'가 맞습니다.`, en: `여행하다 takes object marker 을/를 for the region you tour.`, es: `El destino recorrido con 여행하다 lleva la partícula de objeto 을/를.` } },
+
+      // MODULE 5 (19)
+      { id: `m5-01`, mod: `m5`, level: `A2`, ko: `창문을 좀 열어 주시겠어요? 실내가 조금 덥네요.`, sound: `창무늘 좀 여러 주시게써요? 실내가 조금 덤네요`, en: `Could you please open the window a bit? It is a bit warm inside.`, es: `¿Podría abrir un poco la ventana? Hace algo de calor dentro.`, tip: { ko: `부탁할 때 '-아/어 주시겠어요?'를 쓰면 명령조 없이 매우 정중한 요청이 됩니다.`, en: `-아/어 주시겠어요? is much softer and more polite than a bare imperative.`, es: `-아/어 주시겠어요? es mucho más cortés que un imperativo directo.` } },
+      { id: `m5-02`, mod: `m5`, level: `A2`, ko: `이 문장을 소리 내어서 세 번 따라 읽어 보세요.`, sound: `이 문장을 소리 내어서 세 번 따라 일거 보세요`, en: `Please read this sentence aloud three times after me.`, es: `Por favor, lee esta oración en voz alta tres veces después de mí.`, tip: { ko: `'읽다'의 겹받침 'ㄺ'은 모음으로 시작하는 '-어' 앞에서 두 자음이 모두 살아나 [일거]가 됩니다.`, en: `In 읽다, both ㄹ and ㄱ sound out when followed by a vowel: [일거].`, es: `En 읽다, ante vocal suenan ambas consonantes finales: [일거].` } },
+      { id: `m5-03`, mod: `m5`, level: `A2`, ko: `제가 짐이 무거우니 조금만 도와주시겠어요?`, sound: `제가 지미 무거우니 조그만 도와주시게써요?`, en: `My luggage is heavy, so could you help me just a little?`, es: `Mi equipaje pesa mucho, ¿podría ayudarme un poco?`, tip: { ko: `'무겁다'는 'ㅂ'이 '우'로 바뀌고(무거우니), '돕다'는 '-아' 앞에서 '오'로 바뀝니다(도와주시겠어요).`, en: `ㅂ-irregulars usually turn into 우 (무거우니), except 돕다/곱다 which turn into 오 before -아 (도와).`, es: `Los irregulares en ㅂ pasan a 우, salvo 돕다 que pasa a 오 antes de -아 (도와).` } },
+      { id: `m5-04`, mod: `m5`, level: `A2`, ko: `선생님 말씀을 잘 들으세요. 발음 규칙이 중요해요.`, sound: `선샘님 말쓰믈 잘 드르세요. 바름 규치기 중요해요`, en: `Please listen carefully to the teacher's words. Pronunciation rules are important.`, es: `Escuchen bien al profesor; las reglas de pronunciación son importantes.`, tip: { ko: `'듣다(listen)'는 'ㄷ' 불규칙 동사이므로 모음 앞에서 '들으세요', '들었어요'로 바뀝니다.`, en: `듣다 ('listen') changes ㄷ to ㄹ before vowels: 들으세요, 들었어요.`, es: `듣다 ('escuchar') cambia ㄷ a ㄹ ante vocal: 들으세요.` } },
+      { id: `m5-05`, mod: `m5`, level: `A2`, ko: `여기 앉지 마시고 저쪽 편한 소파에 앉으세요.`, sound: `여기 안찌 마시고 저쪽 편한 소파에 안즈세요`, en: `Please do not sit here, and sit on that comfortable sofa over there.`, es: `No se siente aquí; siéntese en aquel sofá cómodo.`, tip: { ko: `금지 연결 '-지 마시고' 뒤에는 반드시 대안이 되는 긍정 행동을 이어 주면 친절합니다.`, en: `Linking -지 마시고 with an alternative positive invitation sounds caring.`, es: `Unir -지 마시고 con una alternativa positiva resulta muy amable.` } },
+      { id: `m5-06`, mod: `m5`, level: `A2`, ko: `김밥을 직접 만드세요? 생각보다 손이 많이 가죠?`, sound: `김빠블 직쩝 만드세요? 생깍뽀다 소니 마니 가죠?`, en: `Do you make gimbap yourself? It takes more work than you'd think, right?`, es: `¿Haces el gimbap tú mismo? Lleva más trabajo del que parece, ¿verdad?`, tip: { ko: `'만들다'는 'ㄹ' 불규칙이므로 'ㄴ, ㅂ, ㅅ' 앞에서 'ㄹ'이 탈락해 '만드세요', '만듭니다'가 됩니다.`, en: `ㄹ-stems like 만들다 drop ㄹ before ㄴ, ㅂ, ㅅ (만드세요, 만듭니다).`, es: `Las raíces en ㄹ pierden la ㄹ ante ㄴ, ㅂ, ㅅ: 만드세요.` } },
+      { id: `m5-07`, mod: `m5`, level: `A2`, ko: `처음 보는 단어는 사전을 찾아보면서 외우세요.`, sound: `처음 보는 단어는 사저늘 차자보면서 외우세요`, en: `When you see an unfamiliar word, memorize it while looking it up in a dictionary.`, es: `Cuando veas una palabra nueva, memorízala buscándola en el diccionario.`, tip: { ko: `'찾다'는 '검색하다/조회하다'의 뜻으로 '사전을 찾다', '길을 찾다'에 폭넓게 쓰입니다.`, en: `찾다 covers both 'look up in a dictionary' and 'find/search'.`, es: `찾다 significa tanto 'buscar en el diccionario' como 'encontrar'.` } },
+      { id: `m5-08`, mod: `m5`, level: `A2`, ko: `잠시만 기다려 주세요. 금방 확인해서 알려 드릴게요.`, sound: `잠시만 기다려 주세요. 금방 화기내서 알려 드릴게요`, en: `Please wait just a moment. I will check right away and let you know.`, es: `Espere un momento, por favor. Lo compruebo enseguida y le aviso.`, tip: { ko: `상대에게 정보를 전해 줄 때는 '알려 줄게요'보다 높임 표현인 '알려 드릴게요'를 씁니다.`, en: `Use 드리다 instead of 주다 when offering help or information upward/politely.`, es: `Usa 드리다 en lugar de 주다 para ofrecer información con cortesía.` } },
+      { id: `m5-09`, mod: `m5`, level: `A2`, ko: `교실 안에서는 한국어로만 이야기해 보세요.`, sound: `교실 아네서는 한구거로만 이야기해 보세요`, en: `Inside the classroom, try speaking only in Korean.`, es: `Dentro del aula intenta hablar solo en coreano.`, tip: { ko: `'-아/어 보다'는 새로운 시도나 권유를 나타낼 때 쓰며, 영어나 스페인어의 'try doing'에 해당합니다.`, en: `-아/어 보다 means 'try doing something' rather than trying hard.`, es: `-아/어 보다 significa 'probar a hacer algo'.` } },
+      { id: `m5-10`, mod: `m5`, level: `A2`, ko: `목이 아프니까 오늘은 따뜻한 생강차를 마셔 보세요.`, sound: `모기 아프니까 오느른 따뜨탄 생강차를 마셔 보세요`, en: `Since your throat hurts, try drinking warm ginger tea today.`, es: `Como te duele la garganta, prueba a tomar té de jengibre caliente hoy.`, tip: { ko: `뒤 문장이 '-아/어 보세요' 같은 권유·청유일 때는 이유 연결어로 '-(으)니까'를 씁니다.`, en: `Always pick -(으)니까 when the result clause gives advice or a suggestion.`, es: `Elige siempre -(으)니까 cuando la segunda parte es un consejo.` } },
+      { id: `m5-11`, mod: `m5`, level: `A2`, ko: `밤에는 길이 어두우니까 조심해서 걸어가세요.`, sound: `바메는 기리 어두우니까 조시매서 거러가세요`, en: `At night the road is dark, so walk carefully.`, es: `De noche el camino está oscuro, así que camina con cuidado.`, tip: { ko: `'어둡다(dark)'는 ㅂ 불규칙 형용사로, 모음 어미 앞에서 '어두우-'로 변합니다.`, en: `어둡다 ('dark') follows the ㅂ-irregular rule: 어둡다 → 어두우니까.`, es: `어둡다 ('oscuro') es irregular en ㅂ: pasa a 어두우니까.` } },
+      { id: `m5-12`, mod: `m5`, level: `A2`, ko: `이름을 쓰실 때 성을 먼저 쓰고 이름을 뒤에 쓰세요.`, sound: `이르믈 쓰실 때 성을 먼저 쓰고 이르믈 뒤에 쓰세요`, en: `When writing your name, write your family name first and your given name after.`, es: `Al escribir tu nombre, pon primero el apellido y luego el nombre.`, tip: { ko: `한국어 어휘 '쓰다'는 글씨 쓰기, 모자 쓰기, 맛의 '쓰다(bitter)', 돈·시간 쓰기 등 문맥으로 구분합니다.`, en: `쓰다 has multiple senses (write, wear on head, bitter, spend) clarified by the noun.`, es: `쓰다 significa escribir, ponerse sombrero, amargo o gastar según el contexto.` } },
+      { id: `m5-13`, mod: `m5`, level: `A2`, ko: `신발을 신고 들어가지 마시고 현관에 벗어 놓으세요.`, sound: `신바를 신꼬 드러가지 마시고 현과네 버서 노으세요`, en: `Please do not go in with shoes on; take them off at the entryway.`, es: `No entres con zapatos; quítatelos en la entrada.`, tip: { ko: `'벗어 놓다'는 동작 후 그 상태가 유지되도록 두는 것을 의미합니다.`, en: `-아/어 놓다 indicates doing an action and leaving the item in that state.`, es: `-아/어 놓다 indica hacer una acción y dejar algo así preparado.` } },
+      { id: `m5-14`, mod: `m5`, level: `A2`, ko: `지하철에서 내릴 때는 다른 사람이 먼저 내린 뒤에 타세요.`, sound: `지하처레서 내릴 때는 다른 사라미 먼저 내린 뒤에 타세요`, en: `When getting off the subway, board after other passengers get off first.`, es: `En el metro, sube después de que bajen primero los demás pasajeros.`, tip: { ko: `'타다(ride)'는 목적어 '지하철을 타다', '내리다(get off)'는 출발점 '지하철에서 내리다'로 조사가 다릅니다.`, en: `타다 takes 을/를 (지하철을 타다), whereas 내리다 takes 에서 (지하철에서 내리다).`, es: `타다 lleva 을/를, mientras que 내리다 lleva 에서.` } },
+      { id: `m5-15`, mod: `m5`, level: `A2`, ko: `궁금한 점이 있으면 언제든지 편하게 물어보세요.`, sound: `궁그만 저미 이쓰면 언제든지 편하게 무러보세요`, en: `If you have any questions, feel free to ask anytime.`, es: `Si tienes alguna duda, pregunta con confianza cuando quieras.`, tip: { ko: `'묻다(ask)'도 '듣다'와 같이 ㄷ 불규칙 동사라서 '물어보세요', '물었어요'로 활용합니다.`, en: `묻다 ('ask') is ㄷ-irregular: 묻다 → 물어보세요.`, es: `묻다 ('preguntar') es irregular en ㄷ: cambia a 물어보세요.` } },
+      { id: `m5-16`, mod: `m5`, level: `A2`, ko: `길에서 쓰레기를 함부로 버리면 안 돼요.`, sound: `기레서 쓰레기를 함부로 버리면 안 돼요`, en: `You must not litter carelessly on the street.`, es: `No se debe tirar basura en la calle.`, tip: { ko: `규칙이나 금지를 부드럽게 알릴 때는 '-(으)면 안 되다' 구문이 가장 널리 쓰입니다.`, en: `-(으)면 안 되다 is the standard way to state rules and prohibitions.`, es: `-(으)면 안 되다 es la estructura estándar para prohibiciones.` } },
+      { id: `m5-17`, mod: `m5`, level: `A2`, ko: `집에 도착하면 걱정하지 않게 문자 하나 보내 주세요.`, sound: `지베 도착하면 걱정하지 안케 문자 하나 보내 주세요`, en: `When you get home, send me a quick text so I won't worry.`, es: `Cuando llegues a casa, mándame un mensaje para no preocuparme.`, tip: { ko: `'-지 않게'는 앞 내용이 목적이나 상태가 되지 않도록 한다는 뜻의 연결입니다.`, en: `-지 않게 means 'so that [something] does not happen'.`, es: `-지 않게 significa 'para que no ocurra algo'.` } },
+      { id: `m5-18`, mod: `m5`, level: `A2`, ko: `이 책은 글씨가 작으니까 밝은 불빛 아래에서 읽으세요.`, sound: `이 채근 글씨가 자그니까 발근 불삗 아래에서 일그세요`, en: `This book has small print, so read it under a bright light.`, es: `Este libro tiene letra pequeña, así que léelo bajo buena luz.`, tip: { ko: `'밝다'의 겹받침 'ㄺ'은 명사 수식 '밝은'에서 [발근]으로, '작다'는 규칙 활용 '작으니까'가 됩니다.`, en: `작다 ('small') is regular (작으니까), whereas 밝다 links both ㄹ and ㄱ before vowels [발근].`, es: `작다 es regular (작으니까) y 밝은 se pronuncia [발근].` } },
+      { id: `m5-19`, mod: `m5`, level: `A2`, ko: `실수해도 괜찮으니까 자신감을 가지고 말해 보세요.`, sound: `실수해도 괜차니까 자신가믈 가지고 마래 보세요`, en: `It is okay to make mistakes, so try speaking with confidence.`, es: `No pasa nada por equivocarse, así que intenta hablar con confianza.`, tip: { ko: `양보를 뜻하는 '-아/어도 괜찮다'는 학습자의 긴장을 풀어 주는 격려 표현입니다.`, en: `-아/어도 괜찮다 means 'even if you do X, it is totally fine'.`, es: `-아/어도 괜찮다 expresa 'aunque ocurra X, está bien'.` } },
+
+      // MODULE 6 (19)
+      { id: `m6-01`, mod: `m6`, level: `B1`, ko: `한국어 발음이 처음에는 어렵지만 매일 연습하면 금방 늘어요.`, sound: `한구거 바르미 처으메는 어렵찌만 매일 연쓰파면 금방 느러요`, en: `Korean pronunciation is difficult at first, but if you practice daily, you improve quickly.`, es: `La pronunciación coreana es difícil al principio, pero si practicas a diario mejoras rápido.`, tip: { ko: `상반된 사실 두 가지를 직접 맞세울 때는 '-지만'을, 뒤 문장의 배경을 깔아 줄 때는 '-(으)는데'를 씁니다.`, en: `Use -지만 for direct contrast ('A, but B'), and -(으)는데 for background context.`, es: `Usa -지만 para contraste directo y -(으)는데 para dar contexto.` } },
+      { id: `m6-02`, mod: `m6`, level: `B1`, ko: `지금 지하철이 너무 막혀서 약속 시간에 조금 늦을 수 있어요.`, sound: `지금 지하처리 너무 마켜서 약쏙 씨가네 조금 느즐 쑤 이써요`, en: `The subway is packed right now, so I might be a bit late for our appointment.`, es: `Ahora el metro está muy lleno, así que podría llegar un poco tarde.`, tip: { ko: `가능성이나 능력 표현 '-(으)ㄹ 수 있다'에서 '수' 뒤의 '있다'는 된소리로 [이따/이써요]처럼 읽지 않고 '수'가 [쑤]로 강하게 소리 납니다.`, en: `Pronounce the 수 in -(으)ㄹ 수 있다 as a tensed [쑤].`, es: `La sílaba 수 en -(으)ㄹ 수 있다 se pronuncia tensa: [쑤].` } },
+      { id: `m6-03`, mod: `m6`, level: `B1`, ko: `날씨가 좋은데 점심 먹고 한강 변을 같이 걸을까요?`, sound: `날씨가 조은데 점심 먹꼬 한강 벼늘 가치 거를까요?`, en: `The weather is lovely; shall we walk along the Han River after lunch?`, es: `Hace buen tiempo; ¿caminamos por el río Han después de comer?`, tip: { ko: `형용사 '좋다' 뒤에는 '-은데'를 붙여 '좋은데'가 되며, [조은데]로 발음합니다.`, en: `Adjectives take -(으)ㄴ데 (좋다 → 좋은데), while action verbs take -는데.`, es: `Los adjetivos llevan -(으)ㄴ데 (좋은데) y los verbos de acción -는데.` } },
+      { id: `m6-04`, mod: `m6`, level: `B1`, ko: `눈이 와서 길이 미끄러우니까 천천히 조심해서 가세요.`, sound: `누니 와서 기리 미끄러우니까 천처니 조시매서 가세요`, en: `It snowed so the road is slippery; go slowly and carefully.`, es: `Nevó y el suelo resbala, así que ve despacio y con cuidado.`, tip: { ko: `한 문장 안에 인과('-아/어서')와 권유의 이유('-(으)니까')를 자연스럽게 결합한 모범 구조입니다.`, en: `Notice how -아/어서 explains why the road is slippery, and -(으)니까 introduces the advice.`, es: `Aquí -아/어서 explica el estado del suelo y -(으)니까 introduce el consejo.` } },
+      { id: `m6-05`, mod: `m6`, level: `B1`, ko: `노트북 배터리가 다 닳아서 지금 전원을 켤 수가 없어요.`, sound: `노트북 배터리가 다 다라서 지금 저눠늘 켤 쑤가 업써요`, en: `The laptop battery ran out completely, so I cannot turn on the power now.`, es: `La batería del portátil se agotó y ahora no puedo encenderlo.`, tip: { ko: `'전원을 켜다'의 반대말은 '전원을 끄다'이며, 강조할 때 '-(으)ㄹ 수가 없다'처럼 '가'를 넣습니다.`, en: `Adding 가 to -(으)ㄹ 수가 없다 emphasizes complete inability right now.`, es: `Añadir 가 en -(으)ㄹ 수가 없다 enfatiza la imposibilidad.` } },
+      { id: `m6-06`, mod: `m6`, level: `B1`, ko: `생각보다 예쁘지만 가격이 비싸서 조금 더 고민해 볼래요.`, sound: `생깍뽀다 예쁘지만 가격기 비싸서 조금 더 고미내 볼래요`, en: `It is prettier than I thought, but it is expensive so I will think about it a bit more.`, es: `Es más bonito de lo que pensaba, pero es caro, así que lo pensaré un poco más.`, tip: { ko: `거절하기 미안할 때 '좀 더 고민해 볼래요'는 한국에서 가장 세련된 완곡한 거절법입니다.`, en: `고민해 볼래요 is the tactful way to step back from a purchase in Korea.`, es: `고민해 볼래요 es la forma elegante de declinar una compra.` } },
+      { id: `m6-07`, mod: `m6`, level: `B1`, ko: `한국 드라마를 자막 없이 보려면 어휘를 꾸준히 늘려야 해요.`, sound: `한국 드라마를 자막 업씨 보려면 어휘를 꾸주니 늘려야 해요`, en: `To watch Korean dramas without subtitles, you need to steadily expand your vocabulary.`, es: `Para ver dramas coreanos sin subtítulos hay que ampliar el vocabulario con constancia.`, tip: { ko: `목적을 뜻하는 '-(으)려면(if you intend to)'은 '-려고 하면'의 줄임말로, 뒤에는 '-아/어야 하다'가 자주 옵니다.`, en: `-(으)려면 ('in order to') pairs naturally with obligations like -아/어야 해요.`, es: `-(으)려면 ('si quieres lograr...') suele ir con -아/어야 해요.` } },
+      { id: `m6-08`, mod: `m6`, level: `B1`, ko: `아침에 알람을 못 들어서 지각할 뻔했어요.`, sound: `아치메 알라믈 몬 뜨러서 지가칼 뻔해써요`, en: `I failed to hear my alarm in the morning and almost arrived late.`, es: `No oí la alarma por la mañana y casi llego tarde.`, tip: { ko: `'-(으)ㄹ 뻔했다'는 실제로는 일어나지 않았지만 아슬아슬하게 겪을 뻔한 일을 말합니다.`, en: `-(으)ㄹ 뻔했다 means 'almost happened (thankfully didn't)'.`, es: `-(으)ㄹ 뻔했다 expresa 'por poco ocurre (pero no pasó)'.` } },
+      { id: `m6-09`, mod: `m6`, level: `B1`, ko: `이 식당은 맛도 좋은 데다가 직원분들도 정말 친절해요.`, sound: `이 식땅은 맛또 조은 데다가 직원분들도 정말 친절해요`, en: `Not only is the food delicious at this restaurant, but the staff are also truly kind.`, es: `Este restaurante no solo tiene buena comida, sino que el personal es muy amable.`, tip: { ko: `장점을 하나 더 얹어 강조할 때는 '-(으)ㄴ/는데다가' 연결을 씁니다.`, en: `-(으)ㄴ/는데다가 adds another positive (or negative) point onto the first.`, es: `-(으)ㄴ/는데다가 suma una cualidad adicional a la anterior.` } },
+      { id: `m6-10`, mod: `m6`, level: `B1`, ko: `한국어 문법은 어순이 영어와 달라서 처음에 헷갈릴 수 있어요.`, sound: `한구거 문뻐븐 어수니 영어와 달라서 처으메 헤깔릴 쑤 이써요`, en: `Korean grammar has a different word order from English, so it can be confusing at first.`, es: `La gramática coreana tiene un orden distinto al español, así que puede confundir al inicio.`, tip: { ko: `'다르다(different)'는 '르' 불규칙이므로 '-아/어서' 앞에서 '달라서'로 바뀝니다.`, en: `다르다 ('different') is 르-irregular: 다르다 → 달라서.`, es: `다르다 ('diferente') es irregular en 르: pasa a 달라서.` } },
+      { id: `m6-11`, mod: `m6`, level: `B1`, ko: `퇴근 시간이 다 되었는데 아직도 비가 그치지 않네요.`, sound: `퇴근 시가니 다 되언는데 아직또 비가 그치지 안네요`, en: `It is almost time to get off work, yet the rain still hasn't stopped.`, es: `Ya casi es hora de salir del trabajo y aún no deja de llover.`, tip: { ko: `과거 완료 상태가 지금까지 이어지는 배경에는 '-았/었는데'를 씁니다.`, en: `-았/었는데 sets up a completed past state as background for what is happening now.`, es: `-았/었는데 sitúa un hecho ocurrido como contexto del presente.` } },
+      { id: `m6-12`, mod: `m6`, level: `B1`, ko: `기한 내에 과제를 제출하기 위해 어젯밤 늦게까지 일했어요.`, sound: `기한 내에 과제를 제출하기 위해 어젣빰 늦께까지 이래써요`, en: `To submit the assignment within the deadline, I worked until late last night.`, es: `Para entregar la tarea a tiempo trabajé hasta tarde anoche.`, tip: { ko: `격식 있는 목적 표현 '-기 위해(서)'는 보고서, 발표, 에세이에서 매우 유용합니다.`, en: `-기 위해(서) ('in order to') is ideal for formal goals and TOPIK writing.`, es: `-기 위해(서) ('con el fin de') es ideal para metas formales y redacción TOPIK.` } },
+      { id: `m6-13`, mod: `m6`, level: `B1`, ko: `시간이 지날수록 한국어 뉴스가 조금씩 들리기 시작했어요.`, sound: `시가니 지날쑤록 한구거 뉴쓰가 조그씩 들리기 시작해써요`, en: `As time goes by, I have begun to catch Korean news bit by bit.`, es: `Con el paso del tiempo he empezado a entender poco a poco las noticias en coreano.`, tip: { ko: `'-(으)ㄹ수록(the more...)'은 시간이나 노력이 쌓일수록 변화가 커짐을 나타냅니다.`, en: `-(으)ㄹ수록 expresses gradual increase ('the more X, the more Y').`, es: `-(으)ㄹ수록 expresa progresión ('cuanto más..., más...').` } },
+      { id: `m6-14`, mod: `m6`, level: `B1`, ko: `친구 생일 선물을 고르느라고 백화점을 세 군데나 돌았어요.`, sound: `친구 생일 선무를 고르느라고 백화저믈 세 군데나 도라써요`, en: `I went around as many as three department stores while picking a birthday gift for my friend.`, es: `Recorrí hasta tres grandes almacenes buscando un regalo de cumpleaños.`, tip: { ko: `'-느라고'는 앞 행동에 시간·노력을 쏟느라 뒤의 힘든 일이나 못 한 일이 생겼을 때 씁니다.`, en: `-느라고 explains a tiring effort or missed task caused by focusing on A.`, es: `-느라고 explica un esfuerzo o consecuencia causada por estar ocupado en A.` } },
+      { id: `m6-15`, mod: `m6`, level: `B1`, ko: `제가 설명해 드린 대로 차근차근 따라 해 보시면 쉬워요.`, sound: `제가 설명해 드린 대로 차근차근 따라 해 보시면 쉬워요`, en: `If you follow step by step just as I explained, it is easy.`, es: `Si lo sigues paso a paso tal como te expliqué, resulta fácil.`, tip: { ko: `이미 완료된 방법 그대로를 따를 때는 과거 관형사형 '-(으)ㄴ 대로'를 씁니다.`, en: `-(으)ㄴ 대로 means 'just as [someone did/explained]'.`, es: `-(으)ㄴ 대로 significa 'tal como se explicó o hizo'.` } },
+      { id: `m6-16`, mod: `m6`, level: `B1`, ko: `서울에 처음 왔을 때는 대중교통 환승 방법을 몰라서 당황했어요.`, sound: `서우레 처음 와쓸 때는 대중교통 환승 방법을 몰라서 당황해써요`, en: `When I first came to Seoul, I felt flustered because I didn't know how to transfer.`, es: `Cuando llegué a Seúl me desconcerté porque no sabía hacer transbordo.`, tip: { ko: `'모르다'도 '르' 불규칙으로, '-아/어서'와 결합하면 '몰라서'가 됩니다.`, en: `모르다 ('not know') becomes 몰라서 before -아/어서.`, es: `모르다 ('no saber') cambia a 몰라서 ante -아/어서.` } },
+      { id: `m6-17`, mod: `m6`, level: `B1`, ko: `한국어 실력을 유지하려면 현지 친구와 자주 대화하는 게 제일 좋아요.`, sound: `한구거 실력을 유지하려면 현지 친구와 자주 대화하는 게 제일 조아요`, en: `To maintain your Korean skills, chatting often with local friends is best.`, es: `Para mantener tu nivel de coreano, lo mejor es conversar a menudo con amigos locales.`, tip: { ko: `'-는 게 제일 좋아요'는 '-는 것이 제일 좋아요'가 자연스럽게 줄어든 구어체 추천 표현입니다.`, en: `-는 게 제일 좋아요 is the natural spoken contraction of -는 것이.`, es: `-는 게 제일 좋아요 es la contracción oral natural de -는 것이.` } },
+      { id: `m6-18`, mod: `m6`, level: `B1`, ko: `계획대로 되지 않더라도 너무 실망하지 마세요.`, sound: `계획때로 되지 안더라도 너무 실망하지 마세요`, en: `Even if things do not go according to plan, do not be too disappointed.`, es: `Aunque las cosas no salgan según lo previsto, no te desanimes demasiado.`, tip: { ko: `'-더라도(even if)'는 가정적인 양보 상황에서 상대방을 다독일 때 힘 있는 연결어미입니다.`, en: `-더라도 stresses 'even assuming the worst happens, still...'.`, es: `-더라도 enfatiza 'incluso si llegara a ocurrir eso...'.` } },
+      { id: `m6-19`, mod: `m6`, level: `B1`, ko: `매일 십 분씩이라도 소리 내어 읽으면 말하기에 자신감이 생겨요.`, sound: `매일 십 뿐씨기라도 소리 내어 일그면 마라기에 자신가미 생겨요`, en: `If you read aloud even for just 10 minutes a day, confidence in speaking grows.`, es: `Si lees en voz alta aunque sea 10 minutos al día, ganarás confianza al hablar.`, tip: { ko: `'-이라도(even if only)'는 최선이 아닐지라도 최소한의 조건을 제시할 때 쓰는 표현입니다.`, en: `-(이)라도 adds 'at least / even if it's just' to encourage small daily habits.`, es: `-(이)라도 significa 'aunque sea / al menos' para fomentar hábitos.` } }
+    ];
+
+    // 4. 12 Interactive Classroom Error-Correction Clinic Questions
+    const QUIZ_QUESTIONS = [
+      {
+        topic: { ko: `명사 서술격 조사`, en: `Copula 이에요/예요`, es: `Cópula 이에요/예요` },
+        q: { ko: `빈칸에 알맞은 자연스러운 자기소개 문장을 고르세요.`, en: `Choose the grammatically natural self-introduction.`, es: `Elige la presentación gramaticalmente natural.` },
+        ctx: { ko: `상황: 친구에게 자신의 직업을 소개할 때`, en: `Context: Introducing your job to a friend`, es: `Contexto: Presentando tu profesión` },
+        options: [
+          { text: `저는 웹 디자이너이에요.`, ok: false },
+          { text: `저는 웹 디자이너예요.`, ok: true },
+          { text: `저는 웹 디자이너가 예요.`, ok: false }
+        ],
+        exp: {
+          ko: `'디자이너' 마지막 글자 '너'에 받침이 없으므로 '예요'가 정답입니다. 조사 '가'를 끼워 넣지 않습니다.`,
+          en: `디자이너 ends in a vowel without batchim, so attach 예요 directly without 이/가.`,
+          es: `디자이너 termina en vocal sin consonante final, así que se une directamente con 예요.`
+        }
+      },
+      {
+        topic: { ko: `부정문 앞 조사`, en: `Negative Subject Particle`, es: `Partícula ante Negación` },
+        q: { ko: `부정 대답으로 가장 자연스러운 문장은 무엇인가요?`, en: `Which negative response is standard Korean?`, es: `¿Cuál es la respuesta negativa estándar?` },
+        ctx: { ko: `질문: "대학생이에요?" → 대답:`, en: `Question: "Are you a college student?"`, es: `Pregunta: "¿Eres estudiante universitario?"` },
+        options: [
+          { text: `아니요, 저는 대학생은 아니에요.`, ok: false },
+          { text: `아니요, 저는 대학생이 아니에요.`, ok: true },
+          { text: `아니요, 저는 대학생을 아니에요.`, ok: false }
+        ],
+        exp: {
+          ko: `'아니다' 앞에는 원칙적으로 '이/가'를 씁니다. '대학생'은 받침이 있으므로 '대학생이 아니에요'가 정확합니다.`,
+          en: `The verb 아니다 always pairs with 이/가. Since 학생 has batchim, use 대학생이 아니에요.`,
+          es: `El verbo 아니다 siempre lleva 이/가; con batchim en 학생 se usa 대학생이 아니에요.`
+        }
+      },
+      {
+        topic: { ko: `이유 + 명령·청유`, en: `Reason Before Commands`, es: `Causa ante Mandato` },
+        q: { ko: `상대방에게 따뜻하게 입으라고 권할 때 바른 문장은?`, en: `Which sentence correctly advises someone to dress warmly?`, es: `¿Qué oración aconseja correctamente abrigarse?` },
+        ctx: { ko: `상황: 밖이 추우니 외투를 입으라고 말할 때`, en: `Context: Advising a friend because it is cold outside`, es: `Contexto: Aconsejando abrigarse porque hace frío` },
+        options: [
+          { text: `밖이 추워서 따뜻한 옷을 입으세요.`, ok: false },
+          { text: `밖이 추우니까 따뜻한 옷을 입으세요.`, ok: true },
+          { text: `밖이 춥어서 따뜻한 옷을 입으세요.`, ok: false }
+        ],
+        exp: {
+          ko: `명령·권유문('입으세요') 앞에는 '-아/어서'를 쓸 수 없으며, '춥다'의 ㅂ 불규칙이 적용된 '추우니까'가 정답입니다.`,
+          en: `-아/어서 cannot precede imperatives; also 춥다 is ㅂ-irregular, becoming 추우니까.`,
+          es: `-아/어서 no puede preceder a imperativos, y 춥다 pasa a 추우니까.`
+        }
+      },
+      {
+        topic: { ko: `시간 조사 '에' 생략`, en: `Omitting Time Particle 에`, es: `Omisión de la Partícula 에` },
+        q: { ko: `시간 표현이 문법적으로 옳은 문장을 고르세요.`, en: `Select the sentence with correct time particle usage.`, es: `Selecciona la oración con uso correcto de la partícula temporal.` },
+        ctx: { ko: `상황: 어제 있었던 일을 말할 때`, en: `Context: Talking about yesterday`, es: `Contexto: Hablando de ayer` },
+        options: [
+          { text: `어제에 한국 영화를 봤어요.`, ok: false },
+          { text: `오늘에 도서관에 갈 거예요.`, ok: false },
+          { text: `금요일에 한국어 시험을 봤어요.`, ok: true }
+        ],
+        exp: {
+          ko: `'어제, 오늘, 내일' 뒤에는 '에'를 쓰지 않지만, '금요일' 같은 요일 뒤에는 반드시 '에'를 붙입니다.`,
+          en: `Omit 에 after 어제/오늘/내일, but include 에 after weekdays like 금요일.`,
+          es: `Se omite 에 tras 어제/오늘/내일, pero se usa tras días de la semana como 금요일.`
+        }
+      },
+      {
+        topic: { ko: `ㄹ 불규칙 활용`, en: `ㄹ-Drop Irregular`, es: `Irregular en ㄹ` },
+        q: { ko: `'만들다'를 정중한 요청 '-(으)세요'로 바르게 바꾼 것은?`, en: `How do you conjugate 만들다 with -(으)세요?`, es: `¿Cómo se conjuga 만들다 con -(으)세요?` },
+        ctx: { ko: `상황: 요리를 함께 만들자고 권할 때`, en: `Context: Asking someone to make food`, es: `Contexto: Pidiendo a alguien que prepare comida` },
+        options: [
+          { text: `천천히 맛있게 만들으세요.`, ok: false },
+          { text: `천천히 맛있게 만드세요.`, ok: true },
+          { text: `천천히 맛있게 만들세요.`, ok: false }
+        ],
+        exp: {
+          ko: `'ㄹ' 받침 어간은 'ㅅ' 앞에서 'ㄹ'이 탈락하므로 '만드세요'가 맞습니다. (살다 → 사세요, 열다 → 여세요)`,
+          en: `ㄹ-stems drop ㄹ before ㅅ, yielding 만드세요 (not 만들으세요).`,
+          es: `Las raíces en ㄹ pierden la ㄹ ante ㅅ: 만드세요.`
+        }
+      },
+      {
+        topic: { ko: `ㄷ 불규칙 활용`, en: `ㄷ-to-ㄹ Irregular`, es: `Irregular ㄷ a ㄹ` },
+        q: { ko: `'듣다(listen)'의 바른 활용형을 고르세요.`, en: `Pick the correct conjugation for 듣다 ('to listen').`, es: `Elige la conjugación correcta de 듣다 ('escuchar').` },
+        ctx: { ko: `상황: 음성 파일을 주의 깊게 들으라고 안내할 때`, en: `Context: Asking students to listen closely`, es: `Contexto: Pidiendo escuchar con atención` },
+        options: [
+          { text: `녹음을 잘 듣으세요.`, ok: false },
+          { text: `녹음을 잘 들으세요.`, ok: true },
+          { text: `녹음을 잘 들세요.`, ok: false }
+        ],
+        exp: {
+          ko: `'듣다'는 모음 어미 '-으세요' 앞에서 'ㄷ'이 'ㄹ'로 바뀌어 '들으세요'가 됩니다.`,
+          en: `듣다 changes ㄷ to ㄹ before vowel endings: 들으세요.`,
+          es: `듣다 cambia ㄷ a ㄹ ante vocales: 들으세요.`
+        }
+      },
+      {
+        topic: { ko: `3인칭 감정 형용사`, en: `Third-Person Emotion`, es: `Emoción de Terceros` },
+        q: { ko: `친구의 기분을 자연스럽게 묘사한 문장은?`, en: `Which sentence naturally describes your friend's feeling?`, es: `¿Qué oración describe con naturalidad el sentimiento de un amigo?` },
+        ctx: { ko: `상황: 선물을 받은 제니의 기분을 설명할 때`, en: `Context: Describing Jennie's reaction to a gift`, es: `Contexto: Describiendo la reacción de Jennie` },
+        options: [
+          { text: `제니 씨가 선물을 받아서 정말 기뻐요.`, ok: false },
+          { text: `제니 씨가 선물을 받아서 정말 기뻐해요.`, ok: true },
+          { text: `제니 씨가 선물을 받아서 정말 기쁘해요.`, ok: false }
+        ],
+        exp: {
+          ko: `화자가 아닌 제3자의 감정('기쁘다, 슬프다, 무섭다')을 객관적으로 말할 때는 '-아/어하다'를 붙여 '기뻐해요'로 씁니다.`,
+          en: `For another person's inner feeling, convert adjectives with -아/어하다 (기뻐해요).`,
+          es: `Para emociones ajenas añade -아/어하다 (기뻐해요).`
+        }
+      },
+      {
+        topic: { ko: `'안' vs '못' 구분`, en: `안 vs 못 Negation`, es: `Negación 안 vs 못` },
+        q: { ko: `알레르기 때문에 땅콩을 먹을 수 없을 때 알맞은 문장은?`, en: `Which fits when you cannot eat peanuts due to an allergy?`, es: `¿Cuál es correcta si no puedes comer cacahuetes por alergia?` },
+        ctx: { ko: `상황: 식당에서 음식 성분을 설명할 때`, en: `Context: Explaining a food allergy`, es: `Contexto: Explicando una alergia alimentaria` },
+        options: [
+          { text: `저는 알레르기 때문에 땅콩을 안 먹어요.`, ok: false },
+          { text: `저는 알레르기 때문에 땅콩을 못 먹어요.`, ok: true },
+          { text: `저는 알레르기 때문에 땅콩을 먹지 안 해요.`, ok: false }
+        ],
+        exp: {
+          ko: `외부 조건이나 신체적 불가능 때문일 때는 의지 부정('안')이 아니라 능력 부정('못')을 써야 오해가 없습니다.`,
+          en: `Use 못 for physical inability or allergies; 안 implies a personal preference.`,
+          es: `Usa 못 para imposibilidad física o alergias; 안 indica preferencia personal.`
+        }
+      },
+      {
+        topic: { ko: `맞춤법: -(으)ㄹ 거예요`, en: `Future Spelling`, es: `Ortografía del Futuro` },
+        q: { ko: `맞춤법이 100% 정확한 미래 계획 문장은?`, en: `Which sentence uses standard Korean spelling?`, es: `¿Qué oración tiene ortografía correcta?` },
+        ctx: { ko: `상황: 내일 도서관에 갈 계획을 말할 때`, en: `Context: Stating tomorrow's plan`, es: `Contexto: Planes para mañana` },
+        options: [
+          { text: `내일 도서관에 갈 거에요.`, ok: false },
+          { text: `내일 도서관에 갈 거예요.`, ok: true },
+          { text: `내일 도서관에 갈 꺼예요.`, ok: false }
+        ],
+        exp: {
+          ko: `발음은 [갈꺼예요]로 된소리가 나지만, 표준 표기는 항상 '갈 거예요'('것이에요'의 준말)입니다.`,
+          en: `Even though it sounds tensed [갈꺼예요], the standard spelling is always 갈 거예요.`,
+          es: `Aunque se pronuncia tenso, la ortografía estándar siempre es 갈 거예요.`
+        }
+      },
+      {
+        topic: { ko: `'에' vs '에서' 장소 조사`, en: `Location 에 vs 에서`, es: `Lugar 에 vs 에서` },
+        q: { ko: `장소 조사가 올바르게 쓰인 문장을 고르세요.`, en: `Pick the sentence with the right location marker.`, es: `Elige la oración con la partícula de lugar correcta.` },
+        ctx: { ko: `상황: 카페에서 공부하고 있다고 말할 때`, en: `Context: Saying you study at a café`, es: `Contexto: Diciendo que estudias en una cafetería` },
+        options: [
+          { text: `조용한 카페에 한국어를 공부해요.`, ok: false },
+          { text: `조용한 카페에서 한국어를 공부해요.`, ok: true },
+          { text: `조용한 카페로 한국어가 공부해요.`, ok: false }
+        ],
+        exp: {
+          ko: `'공부하다, 일하다, 만나다'처럼 구체적인 활동이 벌어지는 장소 뒤에는 '에서'를 씁니다.`,
+          en: `Active verbs happening at a venue require 에서 (카페에서 공부해요).`,
+          es: `Las acciones dinámicas en un lugar llevan 에서 (카페에서 공부해요).`
+        }
+      },
+      {
+        topic: { ko: `과거 시제와 -아/어서`, en: `No Tense Before -아/어서`, es: `Sin Pasado ante -아/어서` },
+        q: { ko: `어제 피곤해서 일찍 잤다는 뜻의 바른 문장은?`, en: `Which expresses 'I was tired yesterday, so I slept early'?`, es: `¿Cuál significa 'ayer estaba cansado, así que dormí temprano'?` },
+        ctx: { ko: `상황: 어젯밤 일과를 이야기할 때`, en: `Context: Explaining last night's routine`, es: `Contexto: Contando la rutina de anoche` },
+        options: [
+          { text: `어제 너무 피곤했어서 일찍 잤어요.`, ok: false },
+          { text: `어제 너무 피곤해서 일찍 잤어요.`, ok: true },
+          { text: `어제 너무 피곤할어서 일찍 잤어요.`, ok: false }
+        ],
+        exp: {
+          ko: `'-아/어서' 앞에는 과거('-았/었-')나 미래('-겠-')를 붙이지 않고 뒤 절의 시제('잤어요')로 전체 시제를 드러냅니다.`,
+          en: `Tense markers never attach before -아/어서; the final verb 잤어요 carries the past tense.`,
+          es: `Nunca se pone marca de pasado ante -아/어서; el verbo final 잤어요 indica el tiempo.`
+        }
+      },
+      {
+        topic: { ko: `관형사형: 형용사 vs 동사`, en: `Adjective vs Verb Modifiers`, es: `Modificadores en Sustantivos` },
+        q: { ko: `'비싸다'와 '좋다'가 뒤에 배경 '-는데'와 만날 때 바른 형태는?`, en: `How does the adjective 좋다 attach to background -는데?`, es: `¿Cómo se une el adjetivo 좋다 con -는데?` },
+        ctx: { ko: `상황: 날씨가 좋은 점을 배경으로 제안할 때`, en: `Context: Suggesting an outing because weather is nice`, es: `Contexto: Proponiendo salir porque hace buen tiempo` },
+        options: [
+          { text: `오늘 날씨가 좋는데 산책할까요?`, ok: false },
+          { text: `오늘 날씨가 좋은데 산책할까요?`, ok: true },
+          { text: `오늘 날씨가 좋으는데 산책할까요?`, ok: false }
+        ],
+        exp: {
+          ko: `동사는 '-는데'(가는데, 먹는데)를 붙이지만, 형용사 받침 어간에는 '-은데'(좋은데, 많은데)를 붙입니다.`,
+          en: `Action verbs take -는데, while consonant-ending adjectives take -은데 (좋은데).`,
+          es: `Los verbos usan -는데, pero los adjetivos con batchim usan -은데 (좋은데).`
+        }
+      }
+    ];
+
+    // 5. All 20 existing HTML/XML pages in englissi.github.io
+    const ARCHIVE_PAGES = [
+      { file: `korean1.html`, cat: { ko: `기초 입문`, en: `Foundations`, es: `Base` }, title: { ko: `한국어 입문 (Korean 1)`, en: `Korean 1 Foundations`, es: `Coreano 1: Fundamentos` }, desc: { ko: `한글 자모, 받침 구조, 첫인사와 기초 동사 활용을 차근차근 익히는 입문실`, en: `Hangul structure, batchim basics, and essential beginner verbs.`, es: `Estructura Hangul, batchim y verbos iniciales.` } },
+      { file: `essential.html`, cat: { ko: `필수 회화`, en: `Core Phrases`, es: `Esencial` }, title: { ko: `생존 필수 한국어 (Essential)`, en: `Essential Korean Expressions`, es: `Expresiones Esenciales` }, desc: { ko: `카페·식당·길 묻기·교통 이용 등 일상에서 즉시 쓰는 핵심 회화 표현집`, en: `High-frequency everyday expressions for cafés, transit, and shopping.`, es: `Frases frecuentes para cafeterías, transporte y compras.` } },
+      { file: `honorifics.html`, cat: { ko: `예절·어법`, en: `Politeness`, es: `Cortesía` }, title: { ko: `한국어 높임법 (Honorifics)`, en: `Korean Honorifics Guide`, es: `Guía de Honoríficos` }, desc: { ko: `해라체·해요체·하십시오체와 주체 높임 '-(으)시-'의 맥락을 다루는 심화 강의`, en: `Master speech levels, 께서, and -(으)시- respect markers.`, es: `Domina niveles de cortesía, 께서 y marcadores -(으)시-.` } },
+      { file: `korean_300_worksheet.html`, cat: { ko: `실전 워크시트`, en: `Worksheet`, es: `Práctica` }, title: { ko: `300문장 실전 워크시트`, en: `300-Sentence Practice Sheet`, es: `Hoja de 300 Oraciones` }, desc: { ko: `반복 쓰기와 문장 패턴 교체를 통해 회화 유창성을 끌어올리는 300문장 훈련지`, en: `Pattern-drill worksheet with 300 practical Korean sentences.`, es: `Cuaderno de patrones con 300 oraciones prácticas.` } },
+      { file: `topik-guide.html`, cat: { ko: `시험 대비`, en: `Exam Prep`, es: `Examen` }, title: { ko: `TOPIK 시험 완벽 가이드`, en: `Complete TOPIK Exam Guide`, es: `Guía Completa TOPIK` }, desc: { ko: `TOPIK I·II 영역별 시간 배분, 읽기·듣기 전략, 쓰기 채점 기준 안내`, en: `Test structure, time strategy, and scoring criteria for TOPIK I & II.`, es: `Estructura, tiempos y criterios de puntuación para TOPIK.` } },
+      { file: `topik-essential-grammar.html`, cat: { ko: `시험 문법`, en: `TOPIK Grammar`, es: `Gramática TOPIK` }, title: { ko: `TOPIK 필수 문법 총정리`, en: `TOPIK Essential Grammar`, es: `Gramática Esencial TOPIK` }, desc: { ko: `시험에 반복 출제되는 연결어미, 간접화법, 피동·사동 핵심 문법 정리`, en: `High-yield connectors, indirect quotes, and passive/causative forms.`, es: `Conectores clave, estilo indirecto y formas causativas.` } },
+      { file: `slang2026.html`, cat: { ko: `최신 트렌드`, en: `Modern Trends`, es: `Tendencias` }, title: { ko: `2026 최신 한국어 어휘·신조어`, en: `2026 Korean Slang & Trends`, es: `Jerga Coreana 2026` }, desc: { ko: `젊은 세대와 미디어에서 실제로 쓰이는 자연스러운 구어체·트렌드 표현`, en: `Natural spoken expressions and contemporary 2026 Korean vocabulary.`, es: `Expresiones coloquiales y vocabulario actual de 2026.` } },
+      { file: `biblestories.html`, cat: { ko: `읽기 독해`, en: `Reading`, es: `Lectura` }, title: { ko: `성경 이야기로 읽는 한국어`, en: `Korean Reading via Stories`, es: `Lectura en Coreano con Relatos` }, desc: { ko: `고전 서사를 쉬운 한국어 문장과 어휘 해설로 함께 읽는 스토리 독해실`, en: `Narrative reading practice with accessible vocabulary and notes.`, es: `Lectura narrativa con vocabulario accesible y notas.` } },
+      { file: `typing.html`, cat: { ko: `타자 훈련`, en: `Typing Lab`, es: `Teclado` }, title: { ko: `한글 두벌식 타자 연습기`, en: `Interactive Hangul Typing`, es: `Práctica de Teclado Hangul` }, desc: { ko: `로마자 없이 한글 자모 배열을 손끝으로 익히는 인터랙티브 타자 훈련실`, en: `Build direct Hangul keyboard muscle memory without Romanization.`, es: `Domina el teclado coreano sin depender de la romanización.` } },
+      { file: `kpop.html`, cat: { ko: `K-Pop 허브`, en: `K-Pop Hub`, es: `Centro K-Pop` }, title: { ko: `K-Pop 가사 한국어 학습 허브`, en: `K-Pop Lyrics Learning Hub`, es: `Centro de Letras K-Pop` }, desc: { ko: `음악 리듬과 함께 시적 표현·구어체 축약을 배우는 K-Pop 학습 모음`, en: `Learn authentic Korean idioms and contractions through hit songs.`, es: `Aprende modismos y contracciones con canciones populares.` } },
+      { file: `bts-spring-day.html`, cat: { ko: `K-Pop 가사`, en: `K-Pop Study`, es: `Letra K-Pop` }, title: { ko: `BTS — 봄날 (Spring Day)`, en: `BTS — Spring Day Lyrics`, es: `BTS — Spring Day (Letra)` }, desc: { ko: `'보고 싶다'와 계절 은유, 그리움의 문법을 세밀하게 분석한 가사 수업`, en: `Line-by-line grammar breakdown of longing and seasonal metaphors.`, es: `Análisis gramatical verso a verso de metáforas de añoranza.` } },
+      { file: `newjeans-ditto.html`, cat: { ko: `K-Pop 가사`, en: `K-Pop Study`, es: `Letra K-Pop` }, title: { ko: `NewJeans — Ditto`, en: `NewJeans — Ditto Lyrics`, es: `NewJeans — Ditto (Letra)` }, desc: { ko: `현대 구어체 종결어미와 고백 문장의 뉘앙스를 익히는 가사 분석`, en: `Study modern conversational endings and subtle Korean nuance.`, es: `Estudia terminaciones coloquiales modernas y matices.` } },
+      { file: `rose-bruno-mars-apt.html`, cat: { ko: `K-Pop 가사`, en: `K-Pop Study`, es: `Letra K-Pop` }, title: { ko: `로제 & 브루노 마스 — APT.`, en: `ROSÉ & Bruno Mars — APT.`, es: `ROSÉ & Bruno Mars — APT.` }, desc: { ko: `한국 문화 속 '아파트' 구어 표현과 리듬감 있는 일상 동사 학습`, en: `Explore Korean apartment-game culture and punchy action verbs.`, es: `Explora expresiones culturales y verbos rítmicos en coreano.` } },
+      { file: `straykids-gods-menu.html`, cat: { ko: `K-Pop 가사`, en: `K-Pop Study`, es: `Letra K-Pop` }, title: { ko: `Stray Kids — 神메뉴 (God's Menu)`, en: `Stray Kids — God's Menu`, es: `Stray Kids — God's Menu` }, desc: { ko: `요리 동사, 감각어, 강렬한 명령형 문장의 리듬을 익히는 랩·가사 분석`, en: `Cooking verbs, sensory adjectives, and energetic imperative forms.`, es: `Verbos culinarios, adjetivos sensoriales e imperativos.` } },
+      { file: `jennie-mantra.html`, cat: { ko: `K-Pop 가사`, en: `K-Pop Study`, es: `Letra K-Pop` }, title: { ko: `제니 (JENNIE) — Mantra`, en: `JENNIE — Mantra Study`, es: `JENNIE — Mantra (Estudio)` }, desc: { ko: `자신감 있는 어조와 한국어·영어 코드 스위칭 문장 구조를 살피는 학습실`, en: `Explore confident phrasing and bilingual Korean-English rhythm.`, es: `Analiza frases seguras y el ritmo bilingüe coreano-inglés.` } },
+      { file: `jisoo-flower.html`, cat: { ko: `K-Pop 가사`, en: `K-Pop Study`, es: `Letra K-Pop` }, title: { ko: `지수 (JISOO) — 꽃 (FLOWER)`, en: `JISOO — FLOWER Lyrics`, es: `JISOO — FLOWER (Letra)` }, desc: { ko: `관용 표현 '꽃향기만 남기고 갔단다'와 회상 어미 '-단다' 집중 탐구`, en: `Study poetic imagery and the nostalgic sentence ending -단다.`, es: `Estudia imágenes poéticas y la terminación narrativa -단다.` } },
+      { file: `mangvo-why-my-phone.html`, cat: { ko: `생활 에피소드`, en: `Audio Story`, es: `Historia` }, title: { ko: `망보 — 내 폰은 왜 이럴까`, en: `Mangvo — Why My Phone`, es: `Mangvo — ¿Por Qué Mi Teléfono?` }, desc: { ko: `스마트폰 일상 트러블 상황을 재치 있는 구어체 대화로 풀어낸 실용 에피소드`, en: `Everyday smartphone troubleshooting dialogue in natural Korean.`, es: `Diálogo cotidiano sobre problemas con el móvil en coreano real.` } },
+      { file: `about.html`, cat: { ko: `플랫폼 안내`, en: `About`, es: `Acerca de` }, title: { ko: `SeoulKomo 소개 (About)`, en: `About SeoulKomo`, es: `Acerca de SeoulKomo` }, desc: { ko: `교육 철학, 저자 경력(E-E-A-T), 저작권 준수 및 창작 콘텐츠 제작 원칙`, en: `Pedagogical mission, author background, and originality standards.`, es: `Misión pedagógica, experiencia docente y estándares editoriales.` } },
+      { file: `privacy.html`, cat: { ko: `법적 고지`, en: `Legal`, es: `Privacidad` }, title: { ko: `개인정보처리방침 (Privacy)`, en: `Privacy Policy`, es: `Política de Privacidad` }, desc: { ko: `쿠키, Google AdSense 광고 투명성 및 방문자 개인정보 보호 정책 전문`, en: `Full disclosure on cookies, Google AdSense, and visitor privacy.`, es: `Política sobre cookies, Google AdSense y privacidad del usuario.` } },
+      { file: `sitemap.xml`, cat: { ko: `사이트 구조`, en: `Site Map`, es: `Mapa XML` }, title: { ko: `전체 사이트맵 (sitemap.xml)`, en: `XML Sitemap Index`, es: `Mapa del Sitio XML` }, desc: { ko: `검색 엔진 크롤링과 전체 학습 페이지 색인을 위한 표준 XML 사이트맵`, en: `Standard XML index connecting all SeoulKomo study URLs.`, es: `Índice XML estándar para buscadores y páginas de estudio.` } }
+    ];
+
+    // 6. State Management via Gemini Notebook Shim API
+    let appState = {
+      lang: `ko`,
+      selectedModule: `all`,
+      selectedLevel: `all`,
+      unmasteredOnly: false,
+      searchQuery: ``,
+      masteredIds: [],
+      quizIndex: 0,
+      quizAnswers: {} // { index: { picked: number, correct: boolean } }
+    };
+
+    function getText(key) {
+      const dict = UI_TEXT[appState.lang] || UI_TEXT.ko;
+      return dict[key] || UI_TEXT.ko[key] || ``;
+    }
+
+    function applyTranslations() {
+      document.documentElement.lang = appState.lang;
+      document.querySelectorAll(`[data-i18n]`).forEach(el => {
+        const key = el.getAttribute(`data-i18n`);
+        const val = getText(key);
+        if (val) el.textContent = val;
+      });
+      document.querySelectorAll(`[data-i18n-html]`).forEach(el => {
+        const key = el.getAttribute(`data-i18n-html`);
+        const val = getText(key);
+        if (val) el.innerHTML = val;
+      });
+
+      const langIds = { ko: `btn-lang-ko`, en: `btn-lang-en`, es: `btn-lang-es` };
+      Object.entries(langIds).forEach(([code, id]) => {
+        const btn = document.getElementById(id);
+        if (btn) btn.setAttribute(`aria-pressed`, code === appState.lang ? `true` : `false`);
+      });
+
+      updateModuleHeader();
+      renderSentences();
+      renderQuiz();
+      renderArchive();
+      updateTrackerUI();
+    }
+
+    function setUiLang(lang) {
+      if (!UI_TEXT[lang]) return;
+      appState.lang = lang;
+      applyTranslations();
+      persistState();
+    }
+
+    function speakKorean(text) {
+      if (!(`speechSynthesis` in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = `ko-KR`;
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function playPhoneme(syllable, noteText, btnEl) {
+      document.querySelectorAll(`.sound-btn`).forEach(b => b.classList.remove(`active`));
+      if (btnEl) btnEl.classList.add(`active`);
+      const noteEl = document.getElementById(`phonetics-note-text`);
+      if (noteEl) noteEl.textContent = noteText;
+      speakKorean(syllable);
+    }
+
+    function selectModule(mod) {
+      appState.selectedModule = mod;
+      document.querySelectorAll(`.module-tab`).forEach(tab => {
+        tab.setAttribute(`aria-pressed`, tab.dataset.mod === mod ? `true` : `false`);
+      });
+      updateModuleHeader();
+      renderSentences();
+      persistState();
+    }
+
+    function toggleUnmasteredOnly() {
+      appState.unmasteredOnly = !appState.unmasteredOnly;
+      const btn = document.getElementById(`btn-only-unmastered`);
+      if (btn) btn.setAttribute(`aria-pressed`, appState.unmasteredOnly ? `true` : `false`);
+      renderSentences();
+      persistState();
+    }
+
+    function filterSentences() {
+      const searchEl = document.getElementById(`search-sentences`);
+      const levelEl = document.getElementById(`level-filter`);
+      appState.searchQuery = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+      appState.selectedLevel = levelEl ? levelEl.value : `all`;
+      renderSentences();
+    }
+
+    function updateModuleHeader() {
+      const meta = MODULES_META[appState.selectedModule] || MODULES_META.all;
+      const lang = appState.lang;
+      const badgeEl = document.getElementById(`module-badge`);
+      const titleEl = document.getElementById(`module-story-title`);
+      const descEl = document.getElementById(`module-story-desc`);
+      const gramEl = document.getElementById(`module-grammar-summary`);
+      if (badgeEl) badgeEl.textContent = meta.badge[lang] || meta.badge.ko;
+      if (titleEl) titleEl.textContent = meta.title[lang] || meta.title.ko;
+      if (descEl) descEl.textContent = meta.desc[lang] || meta.desc.ko;
+      if (gramEl) gramEl.textContent = meta.grammar;
+    }
+
+    function toggleMastered(id) {
+      const idx = appState.masteredIds.indexOf(id);
+      if (idx === -1) {
+        appState.masteredIds.push(id);
+      } else {
+        appState.masteredIds.splice(idx, 1);
+      }
+      renderSentences();
+      updateTrackerUI();
+      persistState();
+    }
+
+    function renderSentences() {
+      const grid = document.getElementById(`sentence-grid`);
+      const countEl = document.getElementById(`results-count-text`);
+      if (!grid) return;
+
+      const q = appState.searchQuery;
+      const filtered = SENTENCES.filter(s => {
+        if (appState.selectedModule !== `all` && s.mod !== appState.selectedModule) return false;
+        if (appState.selectedLevel !== `all` && s.level !== appState.selectedLevel) return false;
+        if (appState.unmasteredOnly && appState.masteredIds.includes(s.id)) return false;
+        if (q) {
+          const hay = `${s.ko} ${s.sound} ${s.en} ${s.es} ${s.tip.ko} ${s.tip.en} ${s.tip.es}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (countEl) {
+        if (appState.lang === `en`) countEl.textContent = `Showing ${filtered.length} of ${SENTENCES.length} sentences`;
+        else if (appState.lang === `es`) countEl.textContent = `Mostrando ${filtered.length} de ${SENTENCES.length} oraciones`;
+        else countEl.textContent = `총 ${SENTENCES.length}개 중 ${filtered.length}개 문장 표시 중`;
+      }
+
+      if (filtered.length === 0) {
+        const emptyMsg = appState.lang === `en`
+          ? `No sentences match your current filter. Clear the search box or show mastered cards.`
+          : appState.lang === `es`
+          ? `No hay oraciones que coincidan. Borra la búsqueda o muestra las completadas.`
+          : `조건에 맞는 문장이 없습니다. 검색어를 지우거나 '미학습 문장만 보기'를 해제해 주세요.`;
+        grid.innerHTML = `<div class="panel" style="grid-column: 1 / -1;"><p style="margin:0; color: var(--on-surface-variant);">${emptyMsg}</p></div>`;
+        return;
+      }
+
+      const lang = appState.lang;
+      grid.innerHTML = filtered.map((s, idx) => {
+        const isMastered = appState.masteredIds.includes(s.id);
+        const trans = lang === `es` ? s.es : s.en;
+        const secondaryTrans = lang === `ko` ? `${s.en} · ${s.es}` : trans;
+        const tipText = s.tip[lang] || s.tip.ko;
+        return `
+          <article class="sentence-card ${isMastered ? `mastered` : ``}">
+            <div>
+              <div class="sentence-top">
+                <span class="sentence-id">${s.id.toUpperCase()} · ${s.level}</span>
+                <span class="tag-pill" style="margin:0;">#${idx + 1}</span>
+              </div>
+              <p class="sentence-ko">${s.ko}</p>
+              <div class="sentence-sound">${getText(`soundPrefix`)}[${s.sound}]</div>
+              <p class="sentence-trans" style="margin-top: var(--space-xs);">${secondaryTrans}</p>
+            </div>
+            <div>
+              <div class="sentence-tip" style="margin-bottom: var(--space-sm);">
+                <strong>${getText(`tipPrefix`)}</strong>${tipText}
+              </div>
+              <div class="sentence-actions">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="speakSentenceById('${s.id}')">${getText(`listenBtn`)}</button>
+                <button type="button" class="btn ${isMastered ? `btn-primary` : `btn-secondary`} btn-sm" onclick="toggleMastered('${s.id}')" aria-pressed="${isMastered}">
+                  ${isMastered ? getText(`markedBtn`) : getText(`markBtn`)}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function speakSentenceById(id) {
+      const found = SENTENCES.find(item => item.id === id);
+      if (found) speakKorean(found.ko);
+    }
+
+    // 7. Quiz Logic
+    function renderQuiz() {
+      const idx = appState.quizIndex;
+      const item = QUIZ_QUESTIONS[idx];
+      if (!item) return;
+
+      const lang = appState.lang;
+      const badgeEl = document.getElementById(`quiz-badge`);
+      const topicEl = document.getElementById(`quiz-topic-label`);
+      const qEl = document.getElementById(`quiz-question-text`);
+      const ctxEl = document.getElementById(`quiz-context-text`);
+      const optsEl = document.getElementById(`quiz-options`);
+      const fbEl = document.getElementById(`quiz-feedback`);
+      const fbTitle = document.getElementById(`quiz-feedback-title`);
+      const fbBody = document.getElementById(`quiz-feedback-body`);
+
+      if (badgeEl) {
+        badgeEl.textContent = lang === `en` ? `Question ${idx + 1} / ${QUIZ_QUESTIONS.length}`
+          : lang === `es` ? `Pregunta ${idx + 1} / ${QUIZ_QUESTIONS.length}`
+          : `문제 ${idx + 1} / ${QUIZ_QUESTIONS.length}`;
+      }
+      if (topicEl) topicEl.textContent = item.topic[lang] || item.topic.ko;
+      if (qEl) qEl.textContent = item.q[lang] || item.q.ko;
+      if (ctxEl) ctxEl.textContent = item.ctx[lang] || item.ctx.ko;
+
+      const saved = appState.quizAnswers[idx];
+      if (optsEl) {
+        optsEl.innerHTML = item.options.map((opt, oIdx) => {
+          let cls = `quiz-option`;
+          if (saved) {
+            if (opt.ok) cls += ` correct`;
+            else if (saved.picked === oIdx && !opt.ok) cls += ` wrong`;
+          }
+          return `<button type="button" class="${cls}" onclick="answerQuiz(${oIdx})">${opt.text}</button>`;
+        }).join(``);
+      }
+
+      if (fbEl && fbTitle && fbBody) {
+        if (saved) {
+          fbEl.style.display = `block`;
+          fbTitle.textContent = saved.correct
+            ? (lang === `en` ? `Correct!` : lang === `es` ? `¡Correcto!` : `정답입니다!`)
+            : (lang === `en` ? `Classroom Correction:` : lang === `es` ? `Corrección de clase:` : `교실 교정 포인트:`);
+          fbBody.textContent = item.exp[lang] || item.exp.ko;
+        } else {
+          fbEl.style.display = `none`;
+        }
+      }
+    }
+
+    function answerQuiz(optionIdx) {
+      const item = QUIZ_QUESTIONS[appState.quizIndex];
+      if (!item || !item.options[optionIdx]) return;
+      const isOk = Boolean(item.options[optionIdx].ok);
+      appState.quizAnswers[appState.quizIndex] = { picked: optionIdx, correct: isOk };
+      speakKorean(item.options[optionIdx].text);
+      renderQuiz();
+      updateTrackerUI();
+      persistState();
+    }
+
+    function prevQuiz() {
+      appState.quizIndex = (appState.quizIndex - 1 + QUIZ_QUESTIONS.length) % QUIZ_QUESTIONS.length;
+      renderQuiz();
+      persistState();
+    }
+
+    function nextQuiz() {
+      appState.quizIndex = (appState.quizIndex + 1) % QUIZ_QUESTIONS.length;
+      renderQuiz();
+      persistState();
+    }
+
+    // 8. Archive Directory Rendering
+    function renderArchive() {
+      const container = document.getElementById(`archive-directory`);
+      if (!container) return;
+      const lang = appState.lang;
+      const openText = lang === `en` ? `Open Lesson` : lang === `es` ? `Abrir Sala` : `학습실 이동`;
+      container.innerHTML = ARCHIVE_PAGES.map(page => `
+        <article class="archive-card">
+          <div>
+            <span class="tag-pill">${page.cat[lang] || page.cat.ko}</span>
+            <h3>${page.title[lang] || page.title.ko}</h3>
+            <p style="margin-top: var(--space-xs);">${page.desc[lang] || page.desc.ko}</p>
+          </div>
+          <div style="margin-top: var(--space-sm); display: flex; justify-content: space-between; align-items: center;">
+            <span class="label-text">${page.file}</span>
+            <a href="${page.file}" class="btn btn-secondary btn-sm">${openText}</a>
+          </div>
+        </article>
+      `).join(``);
+    }
+
+    // 9. Tracker & Export
+    function updateTrackerUI() {
+      const masteredCount = appState.masteredIds.length;
+      const totalCount = SENTENCES.length;
+      const quizCorrect = Object.values(appState.quizAnswers).filter(a => a && a.correct).length;
+      const pct = Math.round((masteredCount / totalCount) * 100);
+
+      const mEl = document.getElementById(`kpi-mastered`);
+      const tEl = document.getElementById(`kpi-total`);
+      const qEl = document.getElementById(`kpi-quiz-score`);
+      const qtEl = document.getElementById(`kpi-quiz-total`);
+      const pctEl = document.getElementById(`progress-pct`);
+      const fillEl = document.getElementById(`progress-fill`);
+      const wrapEl = document.getElementById(`progress-bar-wrap`);
+      const statusEl = document.getElementById(`tracker-status-msg`);
+
+      if (mEl) mEl.textContent = String(masteredCount);
+      if (tEl) tEl.textContent = String(totalCount);
+      if (qEl) qEl.textContent = String(quizCorrect);
+      if (qtEl) qtEl.textContent = String(QUIZ_QUESTIONS.length);
+      if (pctEl) pctEl.textContent = `${pct}%`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+      if (wrapEl) wrapEl.setAttribute(`aria-valuenow`, String(pct));
+      if (statusEl) {
+        statusEl.textContent = (masteredCount > 0 || Object.keys(appState.quizAnswers).length > 0)
+          ? getText(`trackerActive`)
+          : getText(`trackerEmpty`);
+      }
+    }
+
+    function exportProgressCsv() {
+      const rows = [`ID,Level,Korean,Mastered`];
+      SENTENCES.forEach(s => {
+        const done = appState.masteredIds.includes(s.id) ? `Yes` : `No`;
+        rows.push(`"${s.id}","${s.level}","${s.ko.replace(/"/g, `""`)}","${done}"`);
+      });
+      const csvContent = rows.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `seoulkomo-progress.csv`
+        });
+      }
+    }
+
+    function resetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = getText(`btnResetArmed`);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = getText(`btnReset`);
+      appState.masteredIds = [];
+      appState.quizAnswers = {};
+      appState.quizIndex = 0;
+      renderSentences();
+      renderQuiz();
+      updateTrackerUI();
+      persistState();
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Graceful fallback outside shim host
+        }
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              ...appState,
+              ...saved,
+              masteredIds: Array.isArray(saved.masteredIds) ? saved.masteredIds : [],
+              quizAnswers: saved.quizAnswers && typeof saved.quizAnswers === `object` ? saved.quizAnswers : {}
+            };
+          }
+        } catch (e) {
+          // Proceed with default state
+        }
+      }
+
+      document.querySelectorAll(`.module-tab`).forEach(tab => {
+        tab.setAttribute(`aria-pressed`, tab.dataset.mod === appState.selectedModule ? `true` : `false`);
+      });
+      const levelEl = document.getElementById(`level-filter`);
+      if (levelEl) levelEl.value = appState.selectedLevel;
+      const unmBtn = document.getElementById(`btn-only-unmastered`);
+      if (unmBtn) unmBtn.setAttribute(`aria-pressed`, appState.unmasteredOnly ? `true` : `false`);
+
+      applyTranslations();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
